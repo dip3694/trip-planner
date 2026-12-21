@@ -4,201 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trip Planner</title>
-<meta name="theme-color" content="#0e7c86">
+<meta name="theme-color" content="#3b5bdb">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Trip Planner">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c86'/%3E%3Ctext x='50' y='66' font-size='54' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="A trip planning dashboard and travel expense tracker. Home dashboard with clickable summary cards, tickets, food, shopping, a places-to-visit checklist, and a route distance and travel time calculator. Entries can be edited, reordered and deleted. Includes a settings sheet for name and accent color. Mobile-friendly, saves on the device.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233b5bdb'/%3E%3Cpath d='M26 62 L74 38 M74 38 L58 36 M74 38 L66 52' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Trip planner and travel expense tracker with overview, tickets, food, shopping, places checklist and route distance and time calculator. Light and dark theme, accent colours, backup and restore. Mobile friendly, saves on the device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f2f5f6;--card:#fff;--ink:#12263a;--mut:#5f7183;--line:#dde5e9;--acc:#0e7c86;--accink:#fff;--ok:#12783f;--okbg:#dff3e7;--warn:#a8480f;--warnbg:#fde9dc;--bar:#cfe4e6;--hdrbg:rgba(242,245,246,.9);--navbg:rgba(255,255,255,.94);--pillbg:rgba(14,124,134,.12);
-box-sizing:border-box;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;--hdrbg:rgba(13,24,32,.9);--navbg:rgba(21,37,47,.94);--pillbg:rgba(76,195,205,.16);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;--hdrbg:rgba(13,24,32,.9);--navbg:rgba(21,37,47,.94);--pillbg:rgba(76,195,205,.16);color-scheme:dark}
+:root{
+  --acc:#3b5bdb;
+  --bg:#f5f6f8;--surface:#ffffff;--surface2:#f0f2f5;--ink:#161b26;--mut:#667085;--line:#e4e7ec;
+  --acc-ink:#ffffff;--acc-text:var(--acc);
+  --ok:#067647;--ok-bg:#dcfae6;--warn:#b54708;--warn-bg:#fef0c7;--danger:#c0262d;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --shadow-lg:0 12px 32px rgba(16,24,40,.18);
+  --r:14px;
+  --c1:var(--acc);--c2:#0e9384;--c3:#dd6b20;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0f14;--surface:#151a22;--surface2:#1d242e;--ink:#eef1f6;--mut:#98a2b3;--line:#272f3b;
+    --acc-ink:#0b0e14;--acc-text:color-mix(in srgb,var(--acc) 55%,#fff);
+    --ok:#6ce9a6;--ok-bg:#12372a;--warn:#fec84b;--warn-bg:#40300c;--danger:#f97066;
+    --shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 32px rgba(0,0,0,.6);
+    --c2:#2ed3b7;--c3:#f79c5a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0f14;--surface:#151a22;--surface2:#1d242e;--ink:#eef1f6;--mut:#98a2b3;--line:#272f3b;
+  --acc-ink:#0b0e14;--acc-text:color-mix(in srgb,var(--acc) 55%,#fff);
+  --ok:#6ce9a6;--ok-bg:#12372a;--warn:#fec84b;--warn-bg:#40300c;--danger:#f97066;
+  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 12px 32px rgba(0,0,0,.6);
+  --c2:#2ed3b7;--c3:#f79c5a;
+  color-scheme:dark;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;overflow:hidden}
-header{flex:none;max-width:640px;width:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;background:var(--hdrbg);border-bottom:1px solid var(--line)}
-header .toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header .tw{min-width:0}
-header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-header .sub{font-size:12px;color:var(--mut);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gear{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);width:36px;height:36px;border-radius:12px;font-size:17px;cursor:pointer}
-.gear:active{transform:scale(.93)}
-main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;max-width:640px;width:100%;margin:0 auto;padding:12px 16px 28px}
-.panel{display:none}.panel.on{display:block}.panel.enter{animation:slideIn .22s cubic-bezier(.22,1,.36,1)}@keyframes slideIn{from{opacity:0;transform:translateX(var(--sx,10px))}to{opacity:1;transform:translateX(0)}}
-nav{flex:none;position:relative;display:flex;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:var(--navbg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,30,40,.06);max-width:640px;width:100%;margin:0 auto}
-nav .pill{position:absolute;top:5px;bottom:5px;left:0;width:0;background:var(--pillbg);border-radius:14px;transition:transform .24s cubic-bezier(.22,1,.36,1),width .24s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
-nav button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:var(--mut);padding:7px 2px 6px;border-radius:14px;font:600 10.5px Manrope,system-ui,sans-serif;cursor:pointer;transition:color .18s,transform .12s}
-nav button:active{transform:scale(.93)}
-nav button .ic{font-size:20px;line-height:1;transition:transform .18s}
-nav button.on{color:var(--acc)}
-nav button.on .ic{transform:translateY(-1px) scale(1.08)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px rgba(10,30,40,.05)}
-.card.link{cursor:pointer}
-h2{font-size:17px;margin:0 0 10px;font-weight:800}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-label{display:block;font-size:13px;color:var(--mut);font-weight:600}
-input,select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:16px Manrope,system-ui,sans-serif;min-width:0}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-label.chk{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px;color:var(--ink)}
-label.chk input{width:20px;height:20px;margin:0}
-.btn{display:inline-block;border:0;background:var(--acc);color:var(--accink);padding:12px 18px;border-radius:12px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:4px 8px 0 0;transition:transform .12s}
-.btn:active{transform:scale(.96)}
-.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.btn.sm{padding:7px 12px;font-size:13px}
-.btn.block{display:block;width:100%;text-align:center;margin:12px 0 0;padding:14px;font-size:16px}
-.cancel-edit{display:inline-block;margin:10px 0 0 4px;color:var(--mut);font-size:13px;font-weight:700}
-.item{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-.item .l{flex:1;min-width:0}.item .l b{display:block;overflow-wrap:anywhere}
-.item small,.mut{color:var(--mut);font-size:13px}
-.item .r{text-align:right;flex:none}
-.tk{border-left:4px solid var(--acc);border-radius:4px 12px 12px 4px}
-.tag{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
-.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}
-.actions{display:flex;gap:3px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:62px}
-.aibtn{border:0;background:var(--bg);color:var(--mut);width:26px;height:26px;border-radius:8px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-.aibtn:active{transform:scale(.9)}
-.aibtn.danger{color:var(--warn)}
-.empty{color:var(--mut);text-align:center;margin:18px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;color:var(--ink);text-align:left}
-.chip b{display:block;font-size:15px}
-.total{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1}
-.srow{margin:12px 0 0;cursor:pointer}.srow div{display:flex;justify-content:space-between;font-weight:600}
-.bar{height:8px;background:var(--bar);border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
-.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
-.pl input{width:22px;height:22px;margin:0}.pl span{flex:1;overflow-wrap:anywhere}.pl span.done{text-decoration:line-through;color:var(--mut)}
-#toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
-#toast.on{opacity:1}
-#settingsModal{position:fixed;inset:0;background:rgba(10,20,28,.45);z-index:30;display:none;align-items:flex-end}
-#settingsModal.on{display:flex}
-#settingsModal .sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:78vh;overflow-y:auto}
-#settingsModal h2{display:flex;justify-content:space-between;align-items:center}
-.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.swatch{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer}
-.swatch.sel{border-color:var(--ink)}
-.seg{display:flex;gap:6px;margin-top:4px}
-.seg button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
-.seg button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
-@media (prefers-reduced-motion:reduce){#toast{transition:none}nav .pill{transition:none}.panel.enter{animation:none}nav button,.btn{transition:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}
+
+/* shell */
+.app{display:flex;min-height:100%;height:100%}
+.side{display:none;width:248px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 18px;font-weight:700;font-size:16px;letter-spacing:-.2px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:10px;font-weight:500;font-size:14.5px;cursor:pointer;text-align:left}
+.navbtn:hover{background:var(--surface2);color:var(--ink)}
+.navbtn.on{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc-text);font-weight:600}
+.side .grow{flex:1}
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .logo{width:30px;height:30px;border-radius:9px}
+.top .tt{flex:1;min-width:0}
+.top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.top .sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.iconbtn:hover{background:var(--surface2)}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+.bottom{flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.bottom .navbtn{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;align-items:center;justify-content:center;text-align:center;border-radius:10px}
+.bottom .navbtn svg{width:21px;height:21px}
+@media (min-width:900px){
+  .side{display:flex}.bottom{display:none}
+  .top .logo{display:none}
+  .top{padding:14px 32px}
+  .top h1{font-size:18px}
+  .wrap{padding:28px 32px 56px}
+}
+
+/* page */
+.view{display:none}.view.on{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.4px}
+.ph p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:var(--acc);color:var(--acc-ink);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;min-height:42px}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{background:var(--surface2);filter:none}
+.btn.dng{background:transparent;color:var(--danger);border-color:var(--line)}
+.btn.block{width:100%}
+.btn svg{width:18px;height:18px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card+.card{margin-top:14px}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.cols{display:grid;gap:14px}
+@media (min-width:760px){.cols.two{grid-template-columns:1.25fr 1fr}.cols.eq{grid-template-columns:1fr 1fr}}
+.cols>.card{margin:0}
+
+/* overview */
+.hero{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 62%,#000));color:#fff;border:0}
+.hero .lbl{font-size:13px;opacity:.85;font-weight:500}
+.hero .amt{font-size:38px;font-weight:700;letter-spacing:-1.2px;line-height:1.15;margin:2px 0 4px}
+.hero .meta{font-size:13.5px;opacity:.9}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--surface2);margin:16px 0 10px}
+.stack i{display:block;height:100%}
+.legend{display:grid;gap:2px}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:8px;cursor:pointer;border:0;background:transparent;width:100%;text-align:left}
+.lg:hover{background:var(--surface2)}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.lg .n{flex:1;font-weight:500}.lg .v{font-weight:600;font-variant-numeric:tabular-nums}.lg .p{color:var(--mut);font-size:12.5px;width:38px;text-align:right}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface2);border:0;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer}
+.tile:hover{outline:1px solid var(--line)}
+.tile .k{font-size:12.5px;color:var(--mut);font-weight:500}
+.tile .v{font-size:17px;font-weight:700;letter-spacing:-.3px;margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* forms */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.full{grid-column:1/-1}
+.fld{display:block;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fld input,.fld select{display:block;width:100%;margin-top:5px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:16px;font-weight:400;min-width:0}
+.fld input:focus,.fld select:focus{outline:2px solid var(--acc-text);outline-offset:0;border-color:transparent}
+.chk{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:var(--ink);min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.seg{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:11px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+/* lists */
+.list{display:grid;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;box-shadow:var(--shadow)}
+.row .main{display:flex;gap:12px;align-items:flex-start}
+.row .info{flex:1;min-width:0}
+.row .ttl{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.row .det{color:var(--mut);font-size:13px;margin-top:1px;overflow-wrap:anywhere}
+.row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .rt{text-align:right;flex:none}
+.tools{display:flex;justify-content:flex-end;gap:2px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.tb{width:34px;height:34px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:var(--mut);cursor:pointer}
+.tb:hover{background:var(--surface2);color:var(--ink)}
+.tb.d:hover{color:var(--danger)}
+.tb:disabled{opacity:.3;cursor:default;background:transparent}
+.tb svg{width:18px;height:18px}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;border:0;cursor:pointer}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.mode{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--surface2);color:var(--mut);margin-right:6px}
+.empty{text-align:center;padding:36px 16px;color:var(--mut);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.empty .eic{width:46px;height:46px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;margin:0 auto 10px;color:var(--mut)}
+.empty b{display:block;color:var(--ink);margin-bottom:2px}
+.sumbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px;flex:1}
+.pill .k{font-size:12px;color:var(--mut);font-weight:500}.pill .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.place{display:flex;align-items:center;gap:12px}
+.place input{width:22px;height:22px;margin:0;accent-color:var(--acc);flex:none}
+.place .ttl.done{text-decoration:line-through;color:var(--mut)}
+.prog{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0 0}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.res .big{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.res .sm{color:var(--mut);font-size:13px;margin-top:6px}
+.note{color:var(--mut);font-size:12.5px}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(8,12,20,.5);z-index:50;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.ov.on{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:up .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet h2{margin:0;font-size:18px;font-weight:700}
+.sheet .acts{display:flex;gap:10px;margin-top:18px}
+.sheet .acts .btn{flex:1}
+@media (min-width:600px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sect{margin-bottom:18px}
+.sect>.fld{margin-bottom:6px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sw{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff}
+.sw.sel{outline:2px solid var(--ink);outline-offset:2px}
+.sw svg{width:16px;height:16px;stroke-width:3}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:80;display:flex;gap:14px;align-items:center;max-width:92vw;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.toast button{background:none;border:0;color:var(--acc-text);font-weight:700;cursor:pointer;padding:0}
+:root:not([data-theme]) .toast button{color:color-mix(in srgb,var(--acc) 60%,#fff)}
+@media (min-width:900px){.toast{bottom:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div class="toprow">
-  <div class="tw"><h1>&#9992;&#65039; Trip Planner</h1><div class="sub" id="hdr_sub"></div></div>
-  <button class="gear" onclick="openSettings()" aria-label="Settings">&#8942;</button>
- </div>
-</header>
-<nav id="tabs"></nav>
-<main>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="stage">
+    <header class="top">
+      <div class="logo" id="logoSm"></div>
+      <div class="tt"><h1 id="hTitle">Trip Planner</h1><div class="sub" id="hSub"></div></div>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+      <button class="iconbtn" id="setBtn" aria-label="Settings" title="Settings"></button>
+    </header>
+    <main id="main">
+      <div class="wrap">
 
-<section class="panel on" id="p-sum">
- <div class="card">
-  <label>Trip name<input id="s_name" placeholder="e.g. Mumbai trip" oninput="S.name=this.value;save();renderHeader()"></label>
-  <div class="grid" style="margin-top:10px">
-   <label>Start date<input type="date" id="s_d1" oninput="S.d1=this.value;save();renderHeader()"></label>
-   <label>End date<input type="date" id="s_d2" oninput="S.d2=this.value;save();renderHeader()"></label>
+        <section class="view on" id="v-sum">
+          <div class="ph"><div><h2>Overview</h2><p id="sumLine">Your trip at a glance</p></div></div>
+          <div class="cols two">
+            <div>
+              <div class="card hero" id="hero"></div>
+              <div class="card"><h3>Spending breakdown</h3><div id="brk"></div></div>
+            </div>
+            <div>
+              <div class="card"><h3>Trip details</h3>
+                <div class="grid">
+                  <label class="fld full">Trip name<input id="s_name" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
+                  <label class="fld">Start date<input type="date" id="s_d1"></label>
+                  <label class="fld">End date<input type="date" id="s_d2"></label>
+                </div>
+              </div>
+              <div class="card"><h3>Status</h3><div class="tiles" id="tiles"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="v-tickets">
+          <div class="ph"><div><h2>Tickets</h2><p>Travel bookings and payment status</p></div><button class="btn" data-add="tickets"></button></div>
+          <div class="sumbar" id="t_sum"></div>
+          <div class="list" id="t_list"></div>
+        </section>
+
+        <section class="view" id="v-food">
+          <div class="ph"><div><h2>Food</h2><p>Meals and dining expenses</p></div><button class="btn" data-add="food"></button></div>
+          <div class="sumbar" id="f_sum"></div>
+          <div class="list" id="f_list"></div>
+        </section>
+
+        <section class="view" id="v-shop">
+          <div class="ph"><div><h2>Shopping</h2><p>Purchases made on the trip</p></div><button class="btn" data-add="shop"></button></div>
+          <div class="sumbar" id="h_sum"></div>
+          <div class="list" id="h_list"></div>
+        </section>
+
+        <section class="view" id="v-places">
+          <div class="ph"><div><h2>Places</h2><p>Your must-visit checklist</p></div><button class="btn" data-add="places"></button></div>
+          <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-weight:600"><span id="p_prog">0 of 0 visited</span><span class="note" id="p_pct"></span></div><div class="prog"><i id="p_bar" style="width:0"></i></div></div>
+          <div class="list" id="p_list"></div>
+        </section>
+
+        <section class="view" id="v-route">
+          <div class="ph"><div><h2>Route</h2><p>Estimate distance and travel time</p></div></div>
+          <div class="cols eq">
+            <div class="card">
+              <div class="grid">
+                <label class="fld">From<input id="r_from" list="cities" placeholder="City" autocomplete="off"></label>
+                <label class="fld">To<input id="r_to" list="cities" placeholder="City" autocomplete="off"></label>
+                <label class="fld">Travel mode<select id="r_mode"></select></label>
+                <label class="fld">Speed (km/h)<input type="number" inputmode="decimal" id="r_sp"></label>
+                <label class="fld full">Distance in km (optional, overrides estimate)<input type="number" inputmode="decimal" id="r_km" placeholder="Leave empty to estimate"></label>
+              </div>
+              <button class="btn block" style="margin-top:14px" id="calcBtn">Calculate</button>
+            </div>
+            <div class="card res" id="r_res"><h3>Result</h3><p class="note">Pick two cities from the list, or type a distance, then press Calculate.</p></div>
+          </div>
+          <div id="r_list" style="margin-top:18px"></div>
+        </section>
+
+      </div>
+    </main>
+    <nav class="bottom" id="bottom"></nav>
   </div>
- </div>
- <div class="card" id="s_box"></div>
- <button class="btn ghost sm" id="rst" onclick="reset()">Erase all trip data</button>
- <p class="mut">Your data is saved on this phone or browser only.</p>
-</section>
-
-<section class="panel" id="p-tickets">
- <div class="card">
-  <h2>Add ticket</h2>
-  <div class="grid">
-   <label>Date from<input type="date" id="t_df"></label>
-   <label>Date to<input type="date" id="t_dt"></label>
-   <label>Place from<input id="t_from" list="cities" placeholder="City"></label>
-   <label>Place to<input id="t_to" list="cities" placeholder="City"></label>
-   <label>Way to go<select id="t_mode"></select></label>
-   <label>Ticket no.<input id="t_no" placeholder="PNR / number"></label>
-  </div>
-  <label style="margin-top:10px">Ticket cost (&#8377;)<input type="number" inputmode="decimal" id="t_cost" placeholder="0"></label>
-  <label class="chk"><input type="checkbox" id="t_paid"> Already paid</label>
-  <button class="btn block" id="t_addbtn" onclick="addTicket()">Add ticket</button>
-  <a href="#" class="cancel-edit" id="t_cancel" style="display:none" onclick="cancelEdit();return false">Cancel edit</a>
- </div>
- <div id="t_list"></div>
-</section>
-
-<section class="panel" id="p-food">
- <div class="card">
-  <h2>Add food expense</h2>
-  <div class="grid">
-   <label>Date<input type="date" id="f_d"></label>
-   <label>Meal<select id="f_type"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Other</option></select></label>
-   <label>Amount (&#8377;)<input type="number" inputmode="decimal" id="f_amt" placeholder="0"></label>
-   <label>Note<input id="f_note" placeholder="Optional"></label>
-  </div>
-  <button class="btn block" id="f_addbtn" onclick="addFood()">Add food</button>
-  <a href="#" class="cancel-edit" id="f_cancel" style="display:none" onclick="cancelEdit();return false">Cancel edit</a>
- </div>
- <div class="chips" id="f_chips"></div>
- <div id="f_list"></div>
-</section>
-
-<section class="panel" id="p-shop">
- <div class="card">
-  <h2>Add shopping</h2>
-  <div class="grid">
-   <label>Date<input type="date" id="h_d"></label>
-   <label>Amount (&#8377;)<input type="number" inputmode="decimal" id="h_amt" placeholder="0"></label>
-  </div>
-  <label style="margin-top:10px">Item<input id="h_item" placeholder="What did you buy?"></label>
-  <button class="btn block" id="h_addbtn" onclick="addShop()">Add shopping</button>
-  <a href="#" class="cancel-edit" id="h_cancel" style="display:none" onclick="cancelEdit();return false">Cancel edit</a>
- </div>
- <div id="h_list"></div>
-</section>
-
-<section class="panel" id="p-places">
- <div class="card">
-  <h2>Places to visit</h2>
-  <label>Place name<input id="p_name" placeholder="e.g. Gateway of India" onkeydown="if(event.key==='Enter')addPlace()"></label>
-  <button class="btn block" id="p_addbtn" onclick="addPlace()">Add place</button>
-  <a href="#" class="cancel-edit" id="p_cancel" style="display:none" onclick="cancelEdit();return false">Cancel edit</a>
-  <p class="mut" id="p_prog" style="margin-top:10px"></p>
- </div>
- <div id="p_list"></div>
-</section>
-
-<section class="panel" id="p-route">
- <div class="card">
-  <h2>Route distance and time</h2>
-  <div class="grid">
-   <label>From<input id="r_from" list="cities" placeholder="City"></label>
-   <label>To<input id="r_to" list="cities" placeholder="City"></label>
-   <label>Way to go<select id="r_mode"></select></label>
-   <label>Speed (km/h)<input type="number" inputmode="decimal" id="r_sp"></label>
-  </div>
-  <label style="margin-top:10px">Distance in km (optional, overrides estimate)<input type="number" inputmode="decimal" id="r_km" placeholder="Leave empty to estimate"></label>
-  <button class="btn block" onclick="calc()">Calculate</button>
-  <div id="r_res" style="margin-top:12px"></div>
- </div>
- <div id="r_list"></div>
-</section>
-
-</main>
-<datalist id="cities"></datalist>
-<div id="toast"></div>
-
-<div id="settingsModal" onclick="if(event.target===this)closeSettings()">
- <div class="sheet">
-  <h2>Settings <button class="aibtn" style="width:30px;height:30px" onclick="closeSettings()" aria-label="Close">&#10005;</button></h2>
-  <label>Your name<input id="s_user" placeholder="e.g. Deep" oninput="S.user=this.value;save();renderHeader()"></label>
-  <label style="margin-top:14px">Appearance</label>
-  <div class="seg" id="themeSeg"></div>
-  <label style="margin-top:14px">Accent colour</label>
-  <div class="swatches" id="swatches"></div>
-  <p class="mut" style="margin-top:14px">Everything here stays on this phone — there's no login, so a password wouldn't add any protection. Just your name and look & feel.</p>
- </div>
 </div>
+
+<datalist id="cities"></datalist>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script>
 const KEY='tripplanner_v1';
@@ -208,131 +281,219 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const num=v=>parseFloat(v)||0;
 const inr=n=>'\u20B9'+(Math.round(n*100)/100).toLocaleString('en-IN');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
-const fd=d=>{if(!d)return'';const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)};
+const fd=d=>{if(!d)return'';const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0].slice(2):d};
 const fh=h=>{const t=Math.round(h*60),a=Math.floor(t/60),b=t%60;return(a?a+' h ':'')+b+' min'};
-const today=new Date().toISOString().slice(0,10);
-let tt;function flash(m){const t=$('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2200)}
+const todayD=new Date();const today=new Date(todayD.getTime()-todayD.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-if(S.accent)document.documentElement.style.setProperty('--acc',S.accent);
-if(S.theme&&S.theme!=='auto')document.documentElement.dataset.theme=S.theme;
+/* icons */
+const P={
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ ticket:'<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',
+ food:'<path d="M7 3v8a2 2 0 002 2v8"/><path d="M11 3v8a2 2 0 01-2 2"/><path d="M7 3v5M11 3v5"/><path d="M17 21V3c-2 1-3.5 4-3.5 8 0 1.5 1 2 2 2h1.5"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+ pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+ route:'<circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3 3 0 000-6H9a3 3 0 010-6h6.500"/>',
+ plane:'<path d="M3 14l18-9-4 15-5-5-3 3v-5z"/><path d="M12 15l5-8"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',
+ edit:'<path d="M4 20h4L19 9a2.800 2.800 0 00-4-4L4 16z"/><path d="M13.500 6.500l4 4"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 00.3 1.800l.1.1a2 2 0 11-2.800 2.800l-.1-.1a1.700 1.700 0 00-1.800-.3 1.700 1.700 0 00-1 1.500V21a2 2 0 11-4 0v-.1a1.700 1.700 0 00-1.100-1.500 1.700 1.700 0 00-1.800.3l-.1.1a2 2 0 11-2.800-2.800l.1-.1a1.700 1.700 0 00.3-1.800 1.700 1.700 0 00-1.500-1H3a2 2 0 110-4h.1a1.700 1.700 0 001.500-1.100 1.700 1.700 0 00-.3-1.800l-.1-.1a2 2 0 112.800-2.800l.1.1a1.700 1.700 0 001.800.3H9a1.700 1.700 0 001-1.500V3a2 2 0 114 0v.1a1.700 1.700 0 001 1.500 1.700 1.700 0 001.800-.3l.1-.1a2 2 0 112.800 2.800l-.1.100a1.700 1.700 0 00-.3 1.800V9a1.700 1.700 0 001.500 1H21a2 2 0 110 4h-.1a1.700 1.700 0 00-1.500 1z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>',
+ moon:'<path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+ dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ ul:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>'
+};
+const ic=(n,c)=>`<svg class="i ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
-const ACCENTS=['#0e7c86','#d1495b','#5b5fc7','#1b8a5a','#c9762a','#8e44ad'];
-function renderSwatches(){$('swatches').innerHTML=ACCENTS.map(c=>`<span class="swatch ${S.accent===c?'sel':''}" style="background:${c}" onclick="setAccent('${c}')"></span>`).join('')}
-function setAccent(c){S.accent=c;document.documentElement.style.setProperty('--acc',c);renderSwatches();save()}
-function renderThemeSeg(){const opts=[['auto','Auto'],['light','Light'],['dark','Dark']];$('themeSeg').innerHTML=opts.map(o=>`<button class="${S.theme===o[0]?'on':''}" onclick="setTheme('${o[0]}')">${o[1]}</button>`).join('')}
-function setTheme(v){S.theme=v;document.documentElement.dataset.theme=v==='auto'?'':v;renderThemeSeg();save()}
-function openSettings(){$('s_user').value=S.user||'';renderSwatches();renderThemeSeg();$('settingsModal').classList.add('on')}
-function closeSettings(){$('settingsModal').classList.remove('on')}
-
+/* cities & modes */
 const C={Mumbai:[19.076,72.878],Delhi:[28.614,77.209],Ahmedabad:[23.023,72.572],Surat:[21.17,72.831],Vadodara:[22.307,73.181],Rajkot:[22.304,70.802],Morbi:[22.817,70.837],Gandhidham:[23.075,70.133],Bhuj:[23.242,69.666],Kandla:[23.033,70.217],Mundra:[22.839,69.722],Mandvi:[22.831,69.353],Jamnagar:[22.47,70.066],Bhavnagar:[21.765,72.151],Dwarka:[22.239,68.968],Somnath:[20.888,70.401],"Mount Abu":[24.593,72.708],Jaipur:[26.912,75.787],Udaipur:[24.585,73.712],Jodhpur:[26.239,73.024],Pune:[18.52,73.857],Goa:[15.499,73.828],Bengaluru:[12.972,77.594],Chennai:[13.083,80.271],Hyderabad:[17.385,78.487],Kolkata:[22.573,88.364],Lucknow:[26.847,80.947],Agra:[27.177,78.008],Varanasi:[25.317,82.973],Amritsar:[31.634,74.872],Chandigarh:[30.733,76.779],Shimla:[31.105,77.173],Manali:[32.24,77.189],Indore:[22.72,75.858],Bhopal:[23.26,77.413],Nagpur:[21.146,79.088],Kochi:[9.931,76.267],Mysuru:[12.296,76.639],Srinagar:[34.084,74.797],Rishikesh:[30.087,78.268],Haridwar:[29.946,78.164]};
 const CL={};Object.keys(C).forEach(k=>CL[k.toLowerCase()]=k);
 const SPEED={Car:55,Bus:45,Train:50,Bike:45,Flight:650,Other:40};
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,p=r(b[0]-a[0]),q=r(b[1]-a[1]);const h=Math.sin(p/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-
-const TABS=[['sum','Home','\ud83c\udfe0'],['tickets','Tickets','\ud83c\udfab'],['food','Food','\ud83c\udf74'],['shop','Shopping','\ud83d\udecd\ufe0f'],['places','Places','\ud83d\udccd'],['route','Route','\ud83e\udded']];
-let curIdx=0;
-function movePill(){const b=$('tab-'+TABS[curIdx][0]);const p=$('navpill');if(!b||!p)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft}px)`}
-function show(id){const idx=TABS.findIndex(t=>t[0]===id);if(idx<0)return;const dir=idx>curIdx?1:(idx<curIdx?-1:0);curIdx=idx;
- TABS.forEach((t,i)=>{$('p-'+t[0]).classList.toggle('on',i===idx);$('tab-'+t[0]).classList.toggle('on',i===idx)});
- const panel=$('p-'+id);panel.style.setProperty('--sx',dir>0?'10px':dir<0?'-10px':'0px');panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter');
- movePill();document.querySelector('main').scrollTo(0,0)}
-$('tabs').innerHTML='<div class="pill" id="navpill"></div>'+TABS.map(t=>`<button id="tab-${t[0]}" class="${t[0]==='sum'?'on':''}" onclick="show('${t[0]}')"><span class="ic">${t[2]}</span><span>${t[1]}</span></button>`).join('');
-requestAnimationFrame(movePill);window.addEventListener('resize',movePill);
-let tsx=0,tsy=0;const mainEl=document.querySelector('main');
-mainEl.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
-mainEl.addEventListener('touchend',e=>{const t=e.changedTouches[0];const dx=t.clientX-tsx,dy=t.clientY-tsy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){let ni=curIdx+(dx<0?1:-1);ni=Math.max(0,Math.min(TABS.length-1,ni));if(ni!==curIdx)show(TABS[ni][0])}},{passive:true});
+const MODES=['Train','Bus','Flight','Car','Bike','Taxi','Ship','Other'];
+const MEALS=['Breakfast','Lunch','Dinner','Other'];
 $('cities').innerHTML=Object.keys(C).map(c=>`<option value="${c}">`).join('');
-$('t_mode').innerHTML=['Train','Bus','Flight','Car','Bike','Taxi','Ship','Other'].map(m=>`<option>${m}</option>`).join('');
 $('r_mode').innerHTML=Object.keys(SPEED).map(m=>`<option>${m}</option>`).join('');
 $('r_mode').onchange=()=>{$('r_sp').value=SPEED[$('r_mode').value]};$('r_sp').value=SPEED.Car;
-['t_df','f_d','h_d'].forEach(i=>$(i).value=today);
-$('s_name').value=S.name;$('s_d1').value=S.d1;$('s_d2').value=S.d2;
 
-function renderHeader(){$('hdr_sub').textContent=S.name?(S.name+(S.d1?' \u2022 '+fd(S.d1)+(S.d2?' - '+fd(S.d2):''):'')):(S.user?('Hi '+S.user+' \u2014 plan your trip'):'Plan tickets, food, shopping & routes')}
+/* theme + accent */
+const ACCENTS=['#3b5bdb','#0e7c86','#7048e8','#1b8a5a','#d1495b','#c9762a'];
+function applyLook(){
+  const R=document.documentElement;
+  if(S.accent)R.style.setProperty('--acc',S.accent);else R.style.removeProperty('--acc');
+  if(S.theme==='light'||S.theme==='dark')R.dataset.theme=S.theme;else delete R.dataset.theme;
+  const dark=isDark();
+  $('themeBtn').innerHTML=ic(dark?'sun':'moon');
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#151a22':'#ffffff';
+}
+const isDark=()=>S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);
+$('themeBtn').onclick=()=>{S.theme=isDark()?'light':'dark';save();applyLook()};
 
-let editing=null;
-const ADDLABELS={t:'Add ticket',f:'Add food',h:'Add shopping',p:'Add place'};
-function setEditUI(prefix,on){$(prefix+'_addbtn').textContent=on?'Save changes':ADDLABELS[prefix];$(prefix+'_cancel').style.display=on?'inline-block':'none'}
-function resetEditUI(){Object.keys(ADDLABELS).forEach(k=>setEditUI(k,false))}
-function cancelEdit(){editing=null;resetEditUI();['t_df','t_dt','t_from','t_to','t_no','t_cost'].forEach(id=>$(id).value='');$('t_df').value=today;$('t_paid').checked=false;$('f_amt').value='';$('f_note').value='';$('h_amt').value='';$('h_item').value='';$('p_name').value='';flash('Edit cancelled')}
+/* navigation */
+const TABS=[['sum','Overview','home'],['tickets','Tickets','ticket'],['food','Food','food'],['shop','Shopping','bag'],['places','Places','pin'],['route','Route','route']];
+let cur='sum';
+function buildNav(){
+  const b=(t,cls)=>`<button class="navbtn ${t[0]===cur?'on':''}" data-go="${t[0]}" ${t[0]===cur?'aria-current="page"':''}>${ic(t[2])}<span>${t[1]}</span></button>`;
+  $('side').innerHTML=`<div class="brand"><div class="logo">${ic('plane')}</div>Trip Planner</div>`+TABS.map(b).join('')+`<div class="grow"></div><button class="navbtn" id="sideSet">${ic('gear')}<span>Settings</span></button>`;
+  $('bottom').innerHTML=TABS.map(b).join('');
+  $('side').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
+  $('bottom').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
+  $('sideSet').onclick=openSettings;
+}
+function show(id){cur=id;TABS.forEach(t=>$('v-'+t[0]).classList.toggle('on',t[0]===id));buildNav();$('main').scrollTo(0,0)}
+$('logoSm').innerHTML=ic('plane');
+$('setBtn').innerHTML=ic('gear');
+document.querySelectorAll('[data-add]').forEach(b=>{const k=b.dataset.add;b.innerHTML=ic('plus')+'<span>Add '+({tickets:'ticket',food:'expense',shop:'purchase',places:'place'}[k])+'</span>';b.onclick=()=>openForm(k)});
+$('setBtn').onclick=openSettings;
 
+/* toast */
+let tt;
+function flash(m,undo){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span>`+(undo?'<button id="undoBtn">Undo</button>':'');t.classList.add('on');if(undo)$('undoBtn').onclick=()=>{undo();t.classList.remove('on')};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?5000:2200)}
+
+/* data ops */
 function commit(){save();render()}
-function del(k,i){if(editing&&editing.key===k&&editing.i===i)cancelEdit();S[k].splice(i,1);commit()}
-function move(k,i,dir){const a=S[k],j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
+function del(k,i){const snap=JSON.stringify(S[k]);S[k].splice(i,1);commit();flash('Deleted',()=>{S[k]=JSON.parse(snap);commit()})}
+function move(k,i,d){const a=S[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
 
-function startEdit(key,i){const map={tickets:'t',food:'f',shop:'h',places:'p'};const pfx=map[key];const o=S[key][i];editing={key,i};
- if(key==='tickets'){$('t_df').value=o.df;$('t_dt').value=o.dt;$('t_from').value=o.from;$('t_to').value=o.to;$('t_mode').value=o.mode;$('t_no').value=o.no;$('t_cost').value=o.cost;$('t_paid').checked=o.paid}
- else if(key==='food'){$('f_d').value=o.d;$('f_type').value=o.type;$('f_amt').value=o.amt;$('f_note').value=o.note}
- else if(key==='shop'){$('h_d').value=o.d;$('h_amt').value=o.amt;$('h_item').value=o.item}
- else if(key==='places'){$('p_name').value=o.name}
- setEditUI(pfx,true);show(key==='shop'?'shop':key);document.querySelector('main').scrollTo({top:0,behavior:'smooth'})}
+/* form sheet */
+const fld=(k,l,type,v,o={})=>{
+  if(type==='select')return`<label class="fld ${o.full?'full':''}">${l}<select data-k="${k}">${o.opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
+  if(type==='check')return`<label class="chk full"><input type="checkbox" data-k="${k}" ${v?'checked':''}>${l}</label>`;
+  return`<label class="fld ${o.full?'full':''}">${l}<input data-k="${k}" type="${type}" ${type==='number'?'inputmode="decimal" min="0" step="any"':''} ${o.list?'list="cities"':''} placeholder="${o.ph||''}" value="${esc(v)}" autocomplete="off"></label>`};
+const FORMS={
+ tickets:{name:'ticket',def:()=>({df:today,dt:'',from:'',to:'',mode:'Train',no:'',cost:'',paid:false}),
+  html:o=>fld('from','From','text',o.from,{list:1,ph:'City'})+fld('to','To','text',o.to,{list:1,ph:'City'})+fld('df','Departure date','date',o.df)+fld('dt','Return date','date',o.dt)+fld('mode','Travel mode','select',o.mode,{opts:MODES})+fld('no','Ticket no.','text',o.no,{ph:'PNR / number'})+fld('cost','Cost (\u20B9)','number',o.cost,{full:1,ph:'0'})+fld('paid','Already paid','check',o.paid),
+  pick:v=>({df:v.df,dt:v.dt,from:v.from.trim(),to:v.to.trim(),mode:v.mode,no:v.no.trim(),cost:num(v.cost),paid:!!v.paid}),
+  ok:o=>(o.from||o.to||o.cost)?'':'Enter a place or a cost first'},
+ food:{name:'food expense',def:()=>({d:today,type:'Lunch',amt:'',note:''}),
+  html:o=>fld('d','Date','date',o.d)+fld('type','Meal','select',o.type,{opts:MEALS})+fld('amt','Amount (\u20B9)','number',o.amt,{full:1,ph:'0'})+fld('note','Note (optional)','text',o.note,{full:1,ph:'Where or what'}),
+  pick:v=>({d:v.d,type:v.type,amt:num(v.amt),note:v.note.trim()}),ok:o=>o.amt?'':'Enter the amount'},
+ shop:{name:'purchase',def:()=>({d:today,item:'',amt:''}),
+  html:o=>fld('item','Item','text',o.item,{full:1,ph:'What did you buy?'})+fld('d','Date','date',o.d)+fld('amt','Amount (\u20B9)','number',o.amt,{ph:'0'}),
+  pick:v=>({d:v.d,item:v.item.trim(),amt:num(v.amt)}),ok:o=>(o.item||o.amt)?'':'Enter an item or amount'},
+ places:{name:'place',def:()=>({name:'',done:false}),
+  html:o=>fld('name','Place name','text',o.name,{full:1,ph:'e.g. Gateway of India'}),
+  pick:(v,old)=>({name:v.name.trim(),done:old?!!old.done:false}),ok:o=>o.name?'':'Enter a place name'}
+};
+let formCtx=null;
+function openOv(html){$('sheet').innerHTML=html;$('ov').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('input:not([type=checkbox]):not([type=date]),select');if(f&&matchMedia('(hover:hover)').matches)f.focus()},50)}
+function closeOv(){$('ov').classList.remove('on');formCtx=null}
+function openForm(key,i){
+  const F=FORMS[key],edit=i!=null,o=edit?S[key][i]:F.def();formCtx={key,i};
+  openOv(`<div class="sh"><h2>${edit?'Edit':'Add'} ${F.name}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
+  <form id="frm" class="grid" onsubmit="submitForm(event)">${F.html(o)}</form>
+  <div class="acts"><button class="btn sec" onclick="closeOv()">Cancel</button><button class="btn" form="frm" type="submit">${edit?'Save changes':'Add'}</button></div>`);
+}
+function submitForm(e){e.preventDefault();const{key,i}=formCtx,F=FORMS[key],v={};
+  $('sheet').querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.type==='checkbox'?x.checked:x.value);
+  const o=F.pick(v,i!=null?S[key][i]:null),err=F.ok(o);if(err){flash(err);return}
+  if(i!=null){S[key][i]=Object.assign({},S[key][i],o);flash('Changes saved')}else{S[key].push(o);flash('Added')}
+  closeOv();commit()}
+$('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 
-function addTicket(){const c=num($('t_cost').value);
- const t={df:$('t_df').value,dt:$('t_dt').value,from:$('t_from').value.trim(),to:$('t_to').value.trim(),mode:$('t_mode').value,no:$('t_no').value.trim(),cost:c,paid:$('t_paid').checked};
- if(!t.from&&!t.to&&!c){flash('Enter a place or a cost first');return}
- if(editing&&editing.key==='tickets'){S.tickets[editing.i]=t;editing=null;resetEditUI();flash('Ticket updated')}else{S.tickets.push(t);flash('Ticket added')}
- ['t_dt','t_no','t_from','t_to','t_cost'].forEach(i=>$(i).value='');$('t_paid').checked=false;commit()}
-function tg(i){S.tickets[i].paid=!S.tickets[i].paid;commit()}
-function addFood(){const a=num($('f_amt').value);if(!a){flash('Enter the amount');return}
- const o={d:$('f_d').value,type:$('f_type').value,amt:a,note:$('f_note').value.trim()};
- if(editing&&editing.key==='food'){S.food[editing.i]=o;editing=null;resetEditUI();flash('Food updated')}else{S.food.push(o);flash('Food added')}
- $('f_amt').value='';$('f_note').value='';commit()}
-function addShop(){const a=num($('h_amt').value),n=$('h_item').value.trim();if(!a&&!n){flash('Enter an item or amount');return}
- const o={d:$('h_d').value,item:n,amt:a};
- if(editing&&editing.key==='shop'){S.shop[editing.i]=o;editing=null;resetEditUI();flash('Shopping updated')}else{S.shop.push(o);flash('Shopping added')}
- $('h_amt').value='';$('h_item').value='';commit()}
-function addPlace(){const n=$('p_name').value.trim();if(!n){flash('Enter a place name');return}
- if(editing&&editing.key==='places'){S.places[editing.i].name=n;editing=null;resetEditUI();flash('Place updated')}else{S.places.push({name:n,done:false});flash('Place added')}
- $('p_name').value='';commit()}
+/* settings sheet */
+function openSettings(){
+  const seg=[['auto','Auto'],['light','Light'],['dark','Dark']].map(o=>`<button type="button" class="${(S.theme||'auto')===o[0]?'on':''}" data-th="${o[0]}">${o[1]}</button>`).join('');
+  const sw=ACCENTS.map(c=>`<button type="button" class="sw ${((S.accent||ACCENTS[0])===c)?'sel':''}" data-ac="${c}" style="background:${c}" aria-label="Accent ${c}">${(S.accent||ACCENTS[0])===c?ic('check'):''}</button>`).join('');
+  openOv(`<div class="sh"><h2>Settings</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
+  <div class="sect"><label class="fld">Your name<input id="s_user" placeholder="e.g. Deep" value="${esc(S.user)}" autocomplete="off"></label></div>
+  <div class="sect"><div class="fld">Appearance</div><div class="seg" id="thSeg" style="margin-top:6px">${seg}</div></div>
+  <div class="sect"><div class="fld">Accent colour</div><div class="swatches" id="swRow">${sw}</div></div>
+  <div class="sect"><div class="fld">Backup</div>
+    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn sec" id="bkExp">${ic('dl')}Export data</button><button class="btn sec" id="bkImp">${ic('ul')}Import data</button></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden></div>
+  <div class="sect"><button class="btn dng block" id="rstBtn">${ic('trash')}Erase all trip data</button></div>
+  <p class="note" style="margin:0">Everything is saved on this device only. There is no login, so use Export data to keep a backup or move to another device.</p>
+  <div class="acts"><button class="btn" onclick="closeOv()">Done</button></div>`);
+  $('s_user').oninput=e=>{S.user=e.target.value;save();renderHeader()};
+  $('thSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;save();applyLook();[...$('thSeg').children].forEach(x=>x.classList.toggle('on',x===b))};
+  $('swRow').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;S.accent=b.dataset.ac;save();applyLook();[...$('swRow').children].forEach(x=>{const s=x===b;x.classList.toggle('sel',s);x.innerHTML=s?ic('check'):''})};
+  $('bkExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='trip-planner-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('bkImp').onclick=()=>$('bkFile').click();
+  $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=='object'||!d)throw 0;S=Object.assign({name:'',d1:'',d2:'',user:'',theme:'auto',accent:'',tickets:[],food:[],shop:[],places:[],legs:[]},d);syncInputs();applyLook();commit();closeOv();flash('Data imported')}catch(x){flash('That file could not be imported')}};r.readAsText(f)};
+  $('rstBtn').onclick=()=>{if(!confirm('Erase all tickets, expenses, places and routes? This cannot be undone.'))return;S={name:'',d1:'',d2:'',user:S.user,theme:S.theme,accent:S.accent,tickets:[],food:[],shop:[],places:[],legs:[]};syncInputs();commit();closeOv();flash('All trip data erased')};
+}
 
-let cur=null,editingLeg=null;
+/* route */
+let curLeg=null,editingLeg=null;
 function calc(){
- const f=$('r_from').value.trim(),t=$('r_to').value.trim(),m=$('r_mode').value;
- let km=num($('r_km').value),est=false;
- if(!km){const a=C[CL[f.toLowerCase()]],b=C[CL[t.toLowerCase()]];
-  if(!a||!b){cur=null;$('r_res').innerHTML='<p class="empty">Pick both places from the list, or type the distance in km.</p>';return}
-  km=Math.round(hav(a,b)*(m==='Flight'?1:1.25));est=true}
- const sp=num($('r_sp').value)||SPEED[m],h=km/sp;
- cur={from:f,to:t,km,mode:m,h};
- $('r_res').innerHTML=`<div class="big">${km} km</div><div><b>${fh(h)}</b> by ${m.toLowerCase()} at ${sp} km/h</div>${est?'<small class="mut">Estimated road distance (straight line plus 25%).</small>':''}<div style="margin-top:8px"><button class="btn block" onclick="addLeg()">${editingLeg!=null?'Save changes':'Add to route list'}</button>${f&&t?`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Exact route in Google Maps</a>`:''}</div>`}
-function addLeg(){if(!cur)return;if(editingLeg!=null){S.legs[editingLeg]=cur;editingLeg=null;flash('Route updated')}else{S.legs.push(cur);flash('Added to route list')}commit()}
-function editLeg(i){const l=S.legs[i];editingLeg=i;$('r_from').value=l.from;$('r_to').value=l.to;$('r_mode').value=l.mode;$('r_sp').value=Math.round(l.km/l.h)||SPEED[l.mode];$('r_km').value=l.km;calc();show('route');document.querySelector('main').scrollTo({top:0,behavior:'smooth'})}
+  const f=$('r_from').value.trim(),t=$('r_to').value.trim(),m=$('r_mode').value;
+  let km=num($('r_km').value),est=false;
+  if(!km){const a=C[CL[f.toLowerCase()]],b=C[CL[t.toLowerCase()]];
+    if(!a||!b){curLeg=null;$('r_res').innerHTML='<h3>Result</h3><p class="note">Pick both places from the suggestions, or type the distance in km.</p>';return}
+    km=Math.round(hav(a,b)*(m==='Flight'?1:1.25));est=true}
+  const sp=num($('r_sp').value)||SPEED[m],h=km/sp;
+  curLeg={from:f,to:t,km,mode:m,h};
+  $('r_res').innerHTML=`<h3>Result</h3><div class="big">${km} km</div><div style="margin-top:6px;font-weight:600">${fh(h)} <span style="font-weight:400;color:var(--mut)">by ${esc(m.toLowerCase())} at ${sp} km/h</span></div>${est?'<div class="sm">Estimated road distance (straight line plus 25%).</div>':''}
+  <div style="display:grid;gap:8px;margin-top:14px"><button class="btn" id="addLegBtn">${editingLeg!=null?'Save changes':'Add to route list'}</button>${f&&t?`<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Exact route in Google Maps</a>`:''}</div>`;
+  $('addLegBtn').onclick=addLeg}
+function addLeg(){if(!curLeg)return;if(editingLeg!=null){S.legs[editingLeg]=curLeg;editingLeg=null;flash('Route updated')}else{S.legs.push(curLeg);flash('Added to route list')}commit()}
+function editLeg(i){const l=S.legs[i];editingLeg=i;$('r_from').value=l.from;$('r_to').value=l.to;$('r_mode').value=l.mode;$('r_sp').value=Math.round(l.km/l.h)||SPEED[l.mode];$('r_km').value=l.km;calc();show('route')}
+$('calcBtn').onclick=calc;
 
-let rc=0;
-function reset(){const b=$('rst');if(!rc){rc=1;b.textContent='Tap again to erase everything';setTimeout(()=>{rc=0;b.textContent='Erase all trip data'},4000);return}
- S={name:'',d1:'',d2:'',user:S.user,theme:S.theme,accent:S.accent,tickets:[],food:[],shop:[],places:[],legs:[]};rc=0;b.textContent='Erase all trip data';$('s_name').value='';$('s_d1').value='';$('s_d2').value='';editing=null;editingLeg=null;resetEditUI();commit();flash('All data erased')}
+/* inputs on overview */
+function syncInputs(){$('s_name').value=S.name;$('s_d1').value=S.d1;$('s_d2').value=S.d2}
+$('s_name').oninput=e=>{S.name=e.target.value;save();renderHeader()};
+$('s_d1').oninput=e=>{S.d1=e.target.value;save();render()};
+$('s_d2').oninput=e=>{S.d2=e.target.value;save();render()};
+syncInputs();
+
+/* render */
+const tools=(k,i,n)=>`<div class="tools"><button class="tb" ${i===0?'disabled':''} onclick="move('${k}',${i},-1)" aria-label="Move up">${ic('up')}</button><button class="tb" ${i===n-1?'disabled':''} onclick="move('${k}',${i},1)" aria-label="Move down">${ic('down')}</button><button class="tb" onclick="${k==='legs'?`editLeg(${i})`:`openForm('${k}',${i})`}" aria-label="Edit">${ic('edit')}</button><button class="tb d" onclick="del('${k}',${i})" aria-label="Delete">${ic('trash')}</button></div>`;
+const empty=(icn,t,s)=>`<div class="empty"><div class="eic">${ic(icn)}</div><b>${t}</b>${s}</div>`;
+const pill=(k,v)=>`<div class="pill"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+
+function renderHeader(){
+  const nm=S.name||'Trip Planner';$('hTitle').textContent=nm;
+  let sub=S.d1?fd(S.d1)+(S.d2?' to '+fd(S.d2):''):(S.user?'Welcome, '+S.user:'Plan tickets, expenses and routes');
+  $('hSub').textContent=sub;document.title=S.name?S.name+' | Trip Planner':'Trip Planner'}
+function dayLine(){
+  const p=s=>s?new Date(s+'T00:00:00'):null,a=p(S.d1),b=p(S.d2),t=new Date(today+'T00:00:00'),D=864e5;
+  if(!a)return'Set your trip dates to see a countdown';
+  const left=Math.round((a-t)/D);
+  if(left>0)return left+(left===1?' day':' days')+' to go';
+  if(b&&t>b)return'Trip completed';
+  const n=Math.round((t-a)/D)+1,tot=b?Math.round((b-a)/D)+1:0;
+  return tot?`Day ${n} of ${tot}`:`Day ${n}`}
 
 function render(){
- renderHeader();
- const tT=sum(S.tickets,'cost'),paid=S.tickets.filter(t=>t.paid).reduce((a,t)=>a+t.cost,0),fT=sum(S.food,'amt'),hT=sum(S.shop,'amt'),G=tT+fT+hT;
- const row=(l,v,id)=>`<div class="srow" onclick="show('${id}')"><div><span>${l}</span><span>${inr(v)}</span></div><div class="bar"><i style="width:${G?Math.round(v/G*100):0}%"></i></div></div>`;
- const done=S.places.filter(p=>p.done).length,km=sum(S.legs,'km'),hr=sum(S.legs,'h');
- $('s_box').innerHTML=`<span class="mut">Total trip cost</span><div class="total">${inr(G)}</div>${row('Tickets',tT,'tickets')}${row('Food',fT,'food')}${row('Shopping',hT,'shop')}
- <div class="chips" style="margin-top:14px">
- <button class="chip" onclick="show('tickets')">Tickets paid<b>${inr(paid)}</b></button>
- <button class="chip" onclick="show('tickets')">Tickets to pay<b>${inr(tT-paid)}</b></button>
- <button class="chip" onclick="show('places')">Places visited<b>${done} of ${S.places.length}</b></button>
- <button class="chip" onclick="show('route')">Route total<b>${km} km, ${fh(hr)}</b></button>
- </div>`;
+  renderHeader();
+  const tT=sum(S.tickets,'cost'),paid=S.tickets.filter(t=>t.paid).reduce((a,t)=>a+(+t.cost||0),0),fT=sum(S.food,'amt'),hT=sum(S.shop,'amt'),G=tT+fT+hT;
+  const done=S.places.filter(p=>p.done).length,km=sum(S.legs,'km'),hr=sum(S.legs,'h');
+  const hello=S.user?'Hello, '+esc(S.user)+'. ':'';
+  $('sumLine').innerHTML=hello+dayLine();
+  $('hero').innerHTML=`<div class="lbl">Total trip cost</div><div class="amt">${inr(G)}</div><div class="meta">${esc(S.name||'Untitled trip')} \u00B7 ${dayLine()}</div>`;
+  const parts=[['Tickets',tT,'tickets','var(--c1)'],['Food',fT,'food','var(--c2)'],['Shopping',hT,'shop','var(--c3)']];
+  $('brk').innerHTML=(G?`<div class="stack">${parts.map(p=>`<i style="width:${p[1]/G*100}%;background:${p[3]}"></i>`).join('')}</div>`:'<div class="stack"></div>')+
+    `<div class="legend">${parts.map(p=>`<button class="lg" data-go2="${p[2]}"><span class="dot" style="background:${p[3]}"></span><span class="n">${p[0]}</span><span class="v">${inr(p[1])}</span><span class="p">${G?Math.round(p[1]/G*100):0}%</span></button>`).join('')}</div>`;
+  $('brk').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
+  const tl=(k,v,go)=>`<button class="tile" data-go2="${go}"><div class="k">${k}</div><div class="v">${v}</div></button>`;
+  $('tiles').innerHTML=tl('Tickets paid',inr(paid),'tickets')+tl('Tickets to pay',inr(tT-paid),'tickets')+tl('Places visited',done+' of '+S.places.length,'places')+tl('Route total',km+' km, '+fh(hr),'route');
+  $('tiles').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
 
- const actions=(k,i,n)=>`<div class="actions"><button class="aibtn" ${i===0?'disabled style="opacity:.3"':''} onclick="move('${k}',${i},-1)" aria-label="Move up">\u2191</button><button class="aibtn" ${i===n-1?'disabled style="opacity:.3"':''} onclick="move('${k}',${i},1)" aria-label="Move down">\u2193</button><button class="aibtn" onclick="startEdit('${k}',${i})" aria-label="Edit">\u270e</button><button class="aibtn danger" onclick="del('${k}',${i})" aria-label="Delete">\u2715</button></div>`;
+  $('t_sum').innerHTML=pill('Total',inr(tT))+pill('Paid',inr(paid))+pill('To pay',inr(tT-paid));
+  $('t_list').innerHTML=S.tickets.length?S.tickets.map((t,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(t.from||'?')} \u2192 ${esc(t.to||'?')}</div><div class="det"><span class="mode">${esc(t.mode)}</span>${fd(t.df)}${t.dt?' to '+fd(t.dt):''}</div>${t.no?`<div class="det">Ticket ${esc(t.no)}</div>`:''}</div><div class="rt"><div class="amt">${inr(t.cost)}</div><button class="badge ${t.paid?'ok':'warn'}" onclick="S.tickets[${i}].paid=!S.tickets[${i}].paid;commit()" aria-label="Toggle paid status">${t.paid?'Paid':'To pay'}</button></div></div>${tools('tickets',i,S.tickets.length)}</div>`).join(''):empty('ticket','No tickets yet','Use Add ticket to record your first booking.');
 
- $('t_list').innerHTML=S.tickets.map((t,i)=>`<div class="item tk"><div class="l"><b>${esc(t.from||'?')} to ${esc(t.to||'?')}</b><small>${fd(t.df)}${t.dt?' to '+fd(t.dt):''}</small><small style="display:block">${esc(t.mode)}${t.no?', ticket '+esc(t.no):''}</small></div><div class="r"><b>${inr(t.cost)}</b><br><span class="tag ${t.paid?'ok':'warn'}" onclick="tg(${i})">${t.paid?'Paid':'To pay'}</span></div>${actions('tickets',i,S.tickets.length)}</div>`).join('')||'<p class="empty">No tickets yet. Add your first ticket above.</p>';
+  $('f_sum').innerHTML=MEALS.map(k=>pill(k,inr(S.food.filter(f=>f.type===k).reduce((a,f)=>a+(+f.amt||0),0)))).join('')+pill('All food',inr(fT));
+  $('f_list').innerHTML=S.food.length?S.food.map((f,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(f.type)}</div><div class="det">${fd(f.d)}${f.note?' \u00B7 '+esc(f.note):''}</div></div><div class="amt">${inr(f.amt)}</div></div>${tools('food',i,S.food.length)}</div>`).join(''):empty('food','No food expenses yet','Use Add expense to log a meal.');
 
- const ty=['Breakfast','Lunch','Dinner','Other'];
- $('f_chips').innerHTML=ty.map(k=>`<span class="chip" style="cursor:default">${k}<b>${inr(S.food.filter(f=>f.type===k).reduce((a,f)=>a+f.amt,0))}</b></span>`).join('')+`<span class="chip" style="cursor:default">All food<b>${inr(fT)}</b></span>`;
- $('f_list').innerHTML=S.food.map((f,i)=>`<div class="item"><div class="l"><b>${f.type}</b><small>${fd(f.d)}${f.note?', '+esc(f.note):''}</small></div><b>${inr(f.amt)}</b>${actions('food',i,S.food.length)}</div>`).join('')||'<p class="empty">No food expenses yet.</p>';
+  $('h_sum').innerHTML=pill('Items',S.shop.length)+pill('Total spent',inr(hT));
+  $('h_list').innerHTML=S.shop.length?S.shop.map((s,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(s.item||'Item')}</div><div class="det">${fd(s.d)}</div></div><div class="amt">${inr(s.amt)}</div></div>${tools('shop',i,S.shop.length)}</div>`).join(''):empty('bag','No purchases yet','Use Add purchase to record shopping.');
 
- $('h_list').innerHTML=(S.shop.length?`<p class="mut">Shopping total: <b>${inr(hT)}</b></p>`:'')+S.shop.map((s,i)=>`<div class="item"><div class="l"><b>${esc(s.item||'Item')}</b><small>${fd(s.d)}</small></div><b>${inr(s.amt)}</b>${actions('shop',i,S.shop.length)}</div>`).join('')||'<p class="empty">No shopping yet.</p>';
+  const pc=S.places.length?Math.round(done/S.places.length*100):0;
+  $('p_prog').textContent=S.places.length?`${done} of ${S.places.length} visited`:'No places added yet';$('p_pct').textContent=S.places.length?pc+'%':'';$('p_bar').style.width=pc+'%';
+  $('p_list').innerHTML=S.places.length?S.places.map((p,i)=>`<div class="row"><div class="place"><input type="checkbox" aria-label="Mark ${esc(p.name)} visited" ${p.done?'checked':''} onchange="S.places[${i}].done=this.checked;commit()"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div>${tools('places',i,S.places.length)}</div>`).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
 
- $('p_prog').textContent=S.places.length?`${done} of ${S.places.length} visited`:'Add the places you want to see.';
- $('p_list').innerHTML=S.places.map((p,i)=>`<div class="item pl"><input type="checkbox" aria-label="Visited" ${p.done?'checked':''} onchange="S.places[${i}].done=this.checked;commit()"><span class="${p.done?'done':''}">${esc(p.name)}</span>${actions('places',i,S.places.length)}</div>`).join('');
-
- $('r_list').innerHTML=S.legs.length?`<div class="card"><h2>Route list</h2>${S.legs.map((l,i)=>`<div class="item"><div class="l"><b>${esc(l.from||'?')} to ${esc(l.to||'?')}</b><small>${l.km} km, ${fh(l.h)} by ${esc(l.mode.toLowerCase())}</small></div><div class="actions"><button class="aibtn" ${i===0?'disabled style="opacity:.3"':''} onclick="move('legs',${i},-1)" aria-label="Move up">\u2191</button><button class="aibtn" ${i===S.legs.length-1?'disabled style="opacity:.3"':''} onclick="move('legs',${i},1)" aria-label="Move down">\u2193</button><button class="aibtn" onclick="editLeg(${i})" aria-label="Edit">\u270e</button><button class="aibtn danger" onclick="del('legs',${i})" aria-label="Delete">\u2715</button></div></div>`).join('')}<p><b>Total: ${km} km, ${fh(hr)}</b></p></div>`:'';
+  $('r_list').innerHTML=S.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)}</p></div></div><div class="list">${S.legs.map((l,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(l.from||'?')} \u2192 ${esc(l.to||'?')}</div><div class="det"><span class="mode">${esc(l.mode)}</span>${fh(l.h)}</div></div><div class="amt">${l.km} km</div></div>${tools('legs',i,S.legs.length)}</div>`).join('')}</div>`:'';
 }
-render();
+applyLook();buildNav();render();
 </script>
 </body>
 </html>
