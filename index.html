@@ -233,6 +233,7 @@ main{flex:1;min-height:0;overflow:hidden}
             <div>
               <div class="card hero" id="hero"></div>
               <div class="card"><h3>Spending breakdown</h3><div id="brk"></div></div>
+              <div class="card" id="cardSplit" style="display:none"><h3>Group split</h3><div id="sp_mini"></div></div>
             </div>
             <div>
               <div class="card"><h3>Trip details</h3>
@@ -710,6 +711,16 @@ function renderTripDashboard(){
 
   $('r_list').innerHTML=t.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)}</p></div></div><div class="list">${t.legs.map((l,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(l.from||'?')} \u2192 ${esc(l.to||'?')}</div><div class="det"><span class="mode">${esc(l.mode)}</span>${fh(l.h)}</div></div><div class="amt">${l.km} km</div></div>${tools('legs',i,t.legs.length)}</div>`).join('')}</div>`:'';
 
+  if(t.group){
+    $('cardSplit').style.display='block';
+    const{bal,settle}=computeSplit(t);
+    $('sp_mini').innerHTML=bal.map(b=>`<div class="lg" style="cursor:default"><span class="n">${esc(b.name)}</span><span class="v" style="color:${b.net>=0?'var(--ok)':'var(--danger)'}">${b.net>=0?'gets '+inr(b.net):'owes '+inr(-b.net)}</span></div>`).join('')
+      +(settle.length?`<div class="sm" style="color:var(--mut);margin-top:4px">${settle.map(s=>esc(s.from)+' \u2192 '+esc(s.to)+': '+inr(s.amt)).join(', ')}</div>`:'<div class="note">Everyone is settled up.</div>')
+      +`<button class="btn sec block" style="margin-top:10px" id="goSplitBtn">${ic('users')}<span>View full split</span></button>`;
+    $('goSplitBtn').onclick=()=>show('split');
+  }else{
+    $('cardSplit').style.display='none';
+  }
   if(t.group)renderSplit(t);
 }
 
