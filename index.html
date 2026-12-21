@@ -12,24 +12,27 @@
 <meta name="claude:search" content="A trip planning and travel expense tracker. Add tickets with cost and paid status, food, shopping, a places-to-visit checklist, and a route distance and travel time calculator for Indian cities. Mobile-friendly, saves on the device. Similar to a travel budget app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#eaf0f2;--card:#fff;--ink:#12263a;--mut:#5f7183;--line:#d5dee4;--acc:#0e7c86;--accink:#fff;--ok:#12783f;--okbg:#dff3e7;--warn:#a8480f;--warnbg:#fde9dc;--bar:#cfe4e6;
+:root{--bg:#f2f5f6;--card:#fff;--ink:#12263a;--mut:#5f7183;--line:#dde5e9;--acc:#0e7c86;--accink:#fff;--ok:#12783f;--okbg:#dff3e7;--warn:#a8480f;--warnbg:#fde9dc;--bar:#cfe4e6;--hdrbg:rgba(242,245,246,.85);--navbg:rgba(255,255,255,.9);--pillbg:rgba(14,124,134,.12);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#27394618;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#12362200;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
-*{box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;--hdrbg:rgba(13,24,32,.85);--navbg:rgba(21,37,47,.9);--pillbg:rgba(76,195,205,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;--hdrbg:rgba(13,24,32,.85);--navbg:rgba(21,37,47,.9);--pillbg:rgba(76,195,205,.16);color-scheme:dark}
+html{scroll-padding-top:0px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{padding:18px 16px 6px;max-width:640px;margin:0 auto}
-header h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:640px;margin:0 auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav .pill{position:absolute;top:8px;bottom:8px;left:0;width:0;background:var(--acc);border-radius:999px;transition:transform .36s cubic-bezier(.22,1,.36,1),width .36s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
-nav button{position:relative;z-index:1;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;transition:color .22s,border-color .22s}
-nav button.on{background:transparent;color:var(--accink);border-color:transparent}
-main{max-width:640px;margin:0 auto;padding:6px 16px 40px}
-.panel{display:none}.panel.on{display:block}.panel.enter{animation:slideIn .34s cubic-bezier(.22,1,.36,1)}@keyframes slideIn{from{opacity:0;transform:translateX(var(--sx,16px))}to{opacity:1;transform:translateX(0)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdrbg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;max-width:640px;margin:0 auto;padding:14px 18px 12px;background:var(--hdrbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
+header .sub{font-size:12px;color:var(--mut);margin-top:3px;min-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:var(--navbg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,30,40,.08);max-width:640px;margin:0 auto}
+nav .pill{position:absolute;top:5px;bottom:5px;left:0;width:0;background:var(--pillbg);border-radius:14px;transition:transform .24s cubic-bezier(.22,1,.36,1),width .24s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
+nav button{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:var(--mut);padding:7px 2px 6px;border-radius:14px;font:600 10.5px Manrope,system-ui,sans-serif;cursor:pointer;transition:color .18s,transform .12s}
+nav button:active{transform:scale(.93)}
+nav button .ic{font-size:20px;line-height:1;transition:transform .18s}
+nav button.on{color:var(--acc)}
+nav button.on .ic{transform:translateY(-1px) scale(1.08)}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(92px + env(safe-area-inset-bottom,0px))}
+.panel{display:none}.panel.on{display:block}.panel.enter{animation:slideIn .22s cubic-bezier(.22,1,.36,1)}@keyframes slideIn{from{opacity:0;transform:translateX(var(--sx,10px))}to{opacity:1;transform:translateX(0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 1px 3px rgba(10,30,40,.05)}
 h2{font-size:17px;margin:0 0 10px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:block;font-size:13px;color:var(--mut);font-weight:600}
@@ -37,7 +40,8 @@ input,select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line)
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 label.chk{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px;color:var(--ink)}
 label.chk input{width:20px;height:20px;margin:0}
-.btn{display:inline-block;border:0;background:var(--acc);color:var(--accink);padding:11px 16px;border-radius:10px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:4px 8px 0 0}
+.btn{display:inline-block;border:0;background:var(--acc);color:var(--accink);padding:12px 18px;border-radius:12px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:4px 8px 0 0;transition:transform .12s}
+.btn:active{transform:scale(.96)}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .btn.sm{padding:7px 12px;font-size:13px}
 .item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
@@ -60,11 +64,11 @@ label.chk input{width:20px;height:20px;margin:0}
 .pl input{width:22px;height:22px;margin:0}.pl span{flex:1;overflow-wrap:anywhere}.pl span.done{text-decoration:line-through;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
-@media (prefers-reduced-motion:reduce){#toast{transition:none}nav .pill{transition:none}.panel.enter{animation:none}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}nav .pill{transition:none}.panel.enter{animation:none}nav button,.btn{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>✈️ Trip Planner</h1></header>
+<header><h1>✈️ Trip Planner</h1><div class="sub" id="hdr_sub"></div></header>
 <nav id="tabs"></nav>
 <main>
 
@@ -177,14 +181,14 @@ const CL={};Object.keys(C).forEach(k=>CL[k.toLowerCase()]=k);
 const SPEED={Car:55,Bus:45,Train:50,Bike:45,Flight:650,Other:40};
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,p=r(b[0]-a[0]),q=r(b[1]-a[1]);const h=Math.sin(p/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 
-const TABS=[['sum','Summary'],['tickets','Tickets'],['food','Food'],['shop','Shopping'],['places','Places'],['route','Route']];
+const TABS=[['sum','Summary','🏠'],['tickets','Tickets','🎫'],['food','Food','🍴'],['shop','Shopping','🛍️'],['places','Places','📍'],['route','Route','🧭']];
 let curIdx=0;
 function movePill(){const b=$('tab-'+TABS[curIdx][0]);const p=$('navpill');if(!b||!p)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft}px)`}
 function show(id){const idx=TABS.findIndex(t=>t[0]===id);if(idx<0)return;const dir=idx>curIdx?1:(idx<curIdx?-1:0);curIdx=idx;
  TABS.forEach((t,i)=>{$('p-'+t[0]).classList.toggle('on',i===idx);$('tab-'+t[0]).classList.toggle('on',i===idx)});
- const panel=$('p-'+id);panel.style.setProperty('--sx',dir>0?'18px':dir<0?'-18px':'0px');panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter');
- movePill();const btn=$('tab-'+id);if(btn)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});window.scrollTo(0,0)}
-$('tabs').innerHTML='<div class="pill" id="navpill"></div>'+TABS.map(t=>`<button id="tab-${t[0]}" class="${t[0]==='sum'?'on':''}" onclick="show('${t[0]}')">${t[1]}</button>`).join('');
+ const panel=$('p-'+id);panel.style.setProperty('--sx',dir>0?'10px':dir<0?'-10px':'0px');panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter');
+ movePill();window.scrollTo(0,0)}
+$('tabs').innerHTML='<div class="pill" id="navpill"></div>'+TABS.map(t=>`<button id="tab-${t[0]}" class="${t[0]==='sum'?'on':''}" onclick="show('${t[0]}')"><span class="ic">${t[2]}</span><span>${t[1]}</span></button>`).join('');
 requestAnimationFrame(movePill);window.addEventListener('resize',movePill);
 let tsx=0,tsy=0;const mainEl=document.querySelector('main');
 mainEl.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
@@ -227,6 +231,7 @@ function reset(){const b=$('rst');if(!rc){rc=1;b.textContent='Tap again to erase
  S={name:'',d1:'',d2:'',tickets:[],food:[],shop:[],places:[],legs:[]};rc=0;b.textContent='Erase all trip data';$('s_name').value='';$('s_d1').value='';$('s_d2').value='';commit();flash('All data erased')}
 
 function render(){
+ $('hdr_sub').textContent=S.name?(S.name+(S.d1?' • '+fd(S.d1)+(S.d2?' - '+fd(S.d2):''):'')):'Plan tickets, food, shopping & routes';
  const tT=sum(S.tickets,'cost'),paid=S.tickets.filter(t=>t.paid).reduce((a,t)=>a+t.cost,0),fT=sum(S.food,'amt'),hT=sum(S.shop,'amt'),G=tT+fT+hT;
  const row=(l,v)=>`<div class="srow"><div><span>${l}</span><span>${inr(v)}</span></div><div class="bar"><i style="width:${G?Math.round(v/G*100):0}%"></i></div></div>`;
  const done=S.places.filter(p=>p.done).length,km=sum(S.legs,'km'),hr=sum(S.legs,'h');
