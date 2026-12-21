@@ -238,8 +238,8 @@ main{flex:1;min-height:0;overflow:hidden}
               <div class="card"><h3>Trip details</h3>
                 <div class="grid">
                   <label class="fld full">Trip name<input id="s_name" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
-                  <label class="fld">Start date<input type="date" id="s_d1"></label>
-                  <label class="fld">End date<input type="date" id="s_d2"></label>
+                  <label class="fld">Start date<div class="dfield"><span class="dficon"></span><span class="dftext ph">Select date</span><input class="dfreal" type="date" id="s_d1"></div></label>
+                  <label class="fld">End date<div class="dfield"><span class="dficon"></span><span class="dftext ph">Select date</span><input class="dfreal" type="date" id="s_d2"></div></label>
                 </div>
               </div>
               <div class="card"><h3>Status</h3><div class="tiles" id="tiles"></div></div>
@@ -248,25 +248,25 @@ main{flex:1;min-height:0;overflow:hidden}
         </section>
 
         <section class="view" id="v-tickets">
-          <div class="ph"><div><h2>Tickets</h2><p>Travel bookings and payment status</p></div><button class="btn" data-add="tickets"></button></div>
+          <div class="ph"><div><h2>Tickets</h2><p>Travel bookings and payment status</p></div></div>
           <div class="sumbar" id="t_sum"></div>
           <div class="list" id="t_list"></div>
         </section>
 
         <section class="view" id="v-food">
-          <div class="ph"><div><h2>Food</h2><p>Meals and dining expenses</p></div><button class="btn" data-add="food"></button></div>
+          <div class="ph"><div><h2>Food</h2><p>Meals and dining expenses</p></div></div>
           <div class="sumbar" id="f_sum"></div>
           <div class="list" id="f_list"></div>
         </section>
 
         <section class="view" id="v-shop">
-          <div class="ph"><div><h2>Shopping</h2><p>Purchases made on the trip</p></div><button class="btn" data-add="shop"></button></div>
+          <div class="ph"><div><h2>Shopping</h2><p>Purchases made on the trip</p></div></div>
           <div class="sumbar" id="h_sum"></div>
           <div class="list" id="h_list"></div>
         </section>
 
         <section class="view" id="v-places">
-          <div class="ph"><div><h2>Places</h2><p>Your must-visit checklist</p></div><button class="btn" data-add="places"></button></div>
+          <div class="ph"><div><h2>Places</h2><p>Your must-visit checklist</p></div></div>
           <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-weight:600"><span id="p_prog">0 of 0 visited</span><span class="note" id="p_pct"></span></div><div class="prog"><i id="p_bar" style="width:0"></i></div></div>
           <div class="list" id="p_list"></div>
         </section>
@@ -294,6 +294,7 @@ main{flex:1;min-height:0;overflow:hidden}
       </div>
     </main>
     <nav class="bottom" id="bottom"></nav>
+    <button class="fab" id="fabAdd" aria-label="Add"></button>
   </div>
 </div>
 
@@ -366,7 +367,8 @@ const P={
  back:'<path d="M15 18l-6-6 6-6"/>',
  chevron:'<path d="M9 18l6-6-6-6"/>',
  list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
- refresh:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.510 9a9 9 0 0114.850-3.360L23 10"/><path d="M1 14l4.640 4.360A9 9 0 0020.490 15"/>'
+ refresh:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.510 9a9 9 0 0114.850-3.360L23 10"/><path d="M1 14l4.640 4.360A9 9 0 0020.490 15"/>',
+ cal:'<path d="M7 2.5v3M17 2.5v3M3.5 8h17"/><rect x="3.5" y="5" width="17" height="16" rx="2.500"/>'
 };
 const ic=(n,c)=>`<svg class="i ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
@@ -439,6 +441,7 @@ function buildNav(){
   $('bottom').style.display=atTrip?'flex':'none';
   $('bottom').innerHTML=atTrip?TRIP_TABS.map(t=>`<button class="navbtn ${t[0]===curTab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join(''):'';
   $('bottom').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+  updateFab();
 }
 function show(id){
   const idx=TRIP_TABS.findIndex(t=>t[0]===id);if(idx<0)return;
@@ -447,7 +450,12 @@ function show(id){
   buildNav();
   $('scr-trip').scrollTo(0,0);
 }
-document.querySelectorAll('[data-add]').forEach(b=>{const k=b.dataset.add;b.innerHTML=ic('plus')+'<span>Add '+({tickets:'ticket',food:'expense',shop:'purchase',places:'place'}[k])+'</span>';b.onclick=()=>openForm(k)});
+const ADD_MAP={tickets:'tickets',food:'food',shop:'shop',places:'places'};
+function updateFab(){
+  const key=ADD_MAP[curTab],atTrip=screen==='trip'&&!!key;
+  $('fabAdd').style.display=atTrip?'grid':'none';
+  if(atTrip){$('fabAdd').innerHTML=ic('plus');$('fabAdd').onclick=()=>openForm(key)}
+}
 
 function openTrip(id){
   APP.activeTripId=id;screen='trip';save();
@@ -466,7 +474,10 @@ let tsx=0,tsy=0;
 $('scr-trip').addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
 $('scr-trip').addEventListener('touchend',e=>{
   const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
-  if(dx>70&&dx>Math.abs(dy)*1.6)goList();
+  if(Math.abs(dx)<70||Math.abs(dy)*1.6>Math.abs(dx))return;
+  const idx=TRIP_TABS.findIndex(x=>x[0]===curTab);
+  if(dx>0){if(idx<=0)goList();else show(TRIP_TABS[idx-1][0])}
+  else{if(idx<TRIP_TABS.length-1)show(TRIP_TABS[idx+1][0])}
 },{passive:true});
 
 /* toast */
@@ -479,9 +490,17 @@ function del(k,i){const snap=JSON.stringify(trip()[k]);trip()[k].splice(i,1);com
 function move(k,i,d){const a=trip()[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
 
 /* add/edit sheet for tickets, food, shopping, places */
+const dfHTML=(attrs,v)=>`<div class="dfield"><span class="dficon"></span><span class="dftext ph">Select date</span><input class="dfreal" type="date" ${attrs} value="${esc(v||'')}"></div>`;
+function initDfields(){document.querySelectorAll('.dfield').forEach(d=>{
+  const icoSpan=d.querySelector('.dficon');if(icoSpan&&!icoSpan.innerHTML)icoSpan.innerHTML=ic('cal');
+  const inp=d.querySelector('.dfreal'),txt=d.querySelector('.dftext');
+  if(inp&&txt){txt.textContent=inp.value?fd(inp.value):'Select date';txt.classList.toggle('ph',!inp.value)}
+})}
+document.addEventListener('input',e=>{const i=e.target;if(i.classList&&i.classList.contains('dfreal')){const s=i.previousElementSibling;if(s){s.textContent=i.value?fd(i.value):'Select date';s.classList.toggle('ph',!i.value)}}});
 const fld=(k,l,type,v,o={})=>{
   if(type==='select')return`<label class="fld ${o.full?'full':''}">${l}<select data-k="${k}">${o.opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
   if(type==='check')return`<label class="chk full"><input type="checkbox" data-k="${k}" ${v?'checked':''}>${l}</label>`;
+  if(type==='date')return`<label class="fld ${o.full?'full':''}">${l}${dfHTML(`data-k="${k}"`,v)}</label>`;
   return`<label class="fld ${o.full?'full':''}">${l}<input data-k="${k}" type="${type}" ${type==='number'?'inputmode="decimal" min="0" step="any"':''} ${o.list?'list="cities"':''} placeholder="${o.ph||''}" value="${esc(v)}" autocomplete="off"></label>`};
 const FORMS={
  tickets:{name:'ticket',def:()=>({df:today,dt:'',from:'',to:'',mode:'Train',no:'',cost:'',paid:false}),
@@ -499,7 +518,7 @@ const FORMS={
   pick:(v,old)=>({name:v.name.trim(),done:old?!!old.done:false}),ok:o=>o.name?'':'Enter a place name'}
 };
 let formCtx=null;
-function openOv(html){$('sheet').innerHTML=html;$('ov').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('input:not([type=checkbox]):not([type=date]),select');if(f&&matchMedia('(hover:hover)').matches)f.focus()},50)}
+function openOv(html){$('sheet').innerHTML=html;initDfields();$('ov').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('input:not([type=checkbox]):not([type=date]),select');if(f&&matchMedia('(hover:hover)').matches)f.focus()},50)}
 function closeOv(){$('ov').classList.remove('on');formCtx=null;tripFormI=null}
 function openForm(key,i){
   const F=FORMS[key],edit=i!=null,o=edit?trip()[key][i]:F.def();formCtx={key,i};
@@ -550,8 +569,8 @@ function openTripForm(i){
   openOv(`<div class="sh"><h2>${edit?'Edit trip':'New trip'}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
   <form id="frmTrip" class="grid" onsubmit="submitTripForm(event)">
     <label class="fld full">Trip name<input data-k="name" value="${esc(o.name)}" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
-    <label class="fld">Start date<input data-k="d1" type="date" value="${esc(o.d1)}"></label>
-    <label class="fld">End date<input data-k="d2" type="date" value="${esc(o.d2)}"></label>
+    <label class="fld">Start date${dfHTML('data-k="d1"',o.d1)}</label>
+    <label class="fld">End date${dfHTML('data-k="d2"',o.d2)}</label>
   </form>
   <div class="acts"><button class="btn sec" onclick="closeOv()">Cancel</button><button class="btn" form="frmTrip" type="submit">${edit?'Save changes':'Create trip'}</button></div>`);
 }
@@ -603,7 +622,7 @@ function editLeg(i){const l=trip().legs[i];editingLeg=i;$('r_from').value=l.from
 $('calcBtn').onclick=calc;
 
 /* trip details inputs on the Overview tab */
-function syncInputs(){if(screen==='trip'&&trip()){$('s_name').value=trip().name;$('s_d1').value=trip().d1;$('s_d2').value=trip().d2}}
+function syncInputs(){if(screen==='trip'&&trip()){$('s_name').value=trip().name;$('s_d1').value=trip().d1;$('s_d2').value=trip().d2;initDfields()}}
 $('s_name').oninput=e=>{trip().name=e.target.value;save();syncTop();render()};
 $('s_d1').oninput=e=>{trip().d1=e.target.value;save();syncTop();render()};
 $('s_d2').oninput=e=>{trip().d2=e.target.value;save();syncTop();render()};
@@ -659,7 +678,7 @@ function render(){if(screen==='list')renderTripList();else renderTripDashboard()
 
 /* init */
 if(screen==='trip'){$('navstack').classList.add('at-trip');syncInputs()}
-applyLook();syncTop();buildNav();render();
+applyLook();syncTop();buildNav();render();initDfields();
 </script>
 </body>
 </html>
