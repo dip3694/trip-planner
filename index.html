@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Trip Planner">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233b5bdb'/%3E%3Cpath d='M26 62 L74 38 M74 38 L58 36 M74 38 L66 52' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Trip planner and travel expense tracker with overview, tickets, food, shopping, places checklist and route distance and time calculator. Light and dark theme, accent colours, backup and restore. Mobile friendly, saves on the device.">
+<meta name="claude:search" content="Trip planner and travel expense tracker. Keeps a separate folder of data for each trip: tickets, food, shopping, a places checklist and a route distance and time calculator per trip. Trip list with swipe/slide navigation into a trip, refresh button, light and dark theme, accent colours, backup and restore. Mobile friendly, saves on the device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -53,27 +53,33 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .app{display:flex;min-height:100%;height:100%}
 .side{display:none;width:248px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:22px 14px;flex-direction:column;gap:6px}
 .brand{display:flex;align-items:center;gap:10px;padding:0 10px 18px;font-weight:700;font-size:16px;letter-spacing:-.2px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none}
 .navbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:10px;font-weight:500;font-size:14.5px;cursor:pointer;text-align:left}
 .navbtn:hover{background:var(--surface2);color:var(--ink)}
 .navbtn.on{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc-text);font-weight:600}
+.navdiv{margin:10px 6px 2px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side .grow{flex:1}
 .stage{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
-.top{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
 .top .logo{width:30px;height:30px;border-radius:9px}
 .top .tt{flex:1;min-width:0}
-.top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .iconbtn:hover{background:var(--surface2)}
-main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.iconbtn.spin svg{animation:spin .6s linear}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+main{flex:1;min-height:0;overflow:hidden}
+.navstack{display:flex;width:200%;height:100%;transition:transform .32s cubic-bezier(.22,1,.36,1);will-change:transform}
+.navstack.at-trip{transform:translateX(-50%)}
+.screen{width:50%;flex:none;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
 .bottom{flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .bottom .navbtn{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;align-items:center;justify-content:center;text-align:center;border-radius:10px}
 .bottom .navbtn svg{width:21px;height:21px}
 @media (min-width:900px){
-  .side{display:flex}.bottom{display:none}
-  .top .logo{display:none}
+  .side{display:flex}.bottom{display:none!important}
+  .top .logo{display:none!important}
   .top{padding:14px 32px}
   .top h1{font-size:18px}
   .wrap{padding:28px 32px 56px}
@@ -134,12 +140,14 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* lists */
 .list{display:grid;gap:10px}
 .row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;box-shadow:var(--shadow)}
-.row .main{display:flex;gap:12px;align-items:flex-start}
+.row.trip-row{cursor:pointer}
+.row .main{display:flex;gap:12px;align-items:center}
 .row .info{flex:1;min-width:0}
 .row .ttl{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .row .det{color:var(--mut);font-size:13px;margin-top:1px;overflow-wrap:anywhere}
 .row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .rt{text-align:right;flex:none}
+.chev{color:var(--mut);flex:none;display:flex}
 .tools{display:flex;justify-content:flex-end;gap:2px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .tb{width:34px;height:34px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:var(--mut);cursor:pointer}
 .tb:hover{background:var(--surface2);color:var(--ink)}
@@ -152,6 +160,7 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .empty{text-align:center;padding:36px 16px;color:var(--mut);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
 .empty .eic{width:46px;height:46px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;margin:0 auto 10px;color:var(--mut)}
 .empty b{display:block;color:var(--ink);margin-bottom:2px}
+.empty .btn{margin-top:14px}
 .sumbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .pill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px;flex:1}
 .pill .k{font-size:12px;color:var(--mut);font-weight:500}.pill .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
@@ -183,7 +192,6 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.2s;z-index:80;display:flex;gap:14px;align-items:center;max-width:92vw;box-shadow:var(--shadow-lg)}
 .toast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .toast button{background:none;border:0;color:var(--acc-text);font-weight:700;cursor:pointer;padding:0}
-:root:not([data-theme]) .toast button{color:color-mix(in srgb,var(--acc) 60%,#fff)}
 @media (min-width:900px){.toast{bottom:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -193,13 +201,22 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   <aside class="side" id="side"></aside>
   <div class="stage">
     <header class="top">
+      <button class="iconbtn" id="backBtn" aria-label="Back to trips" title="Back to trips"></button>
       <div class="logo" id="logoSm"></div>
       <div class="tt"><h1 id="hTitle">Trip Planner</h1><div class="sub" id="hSub"></div></div>
+      <button class="iconbtn" id="refreshBtn" aria-label="Refresh" title="Refresh"></button>
       <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
       <button class="iconbtn" id="setBtn" aria-label="Settings" title="Settings"></button>
     </header>
     <main id="main">
-      <div class="wrap">
+      <div class="navstack" id="navstack">
+
+        <div class="screen" id="scr-list"><div class="wrap">
+          <div class="ph"><div><h2>Your trips</h2><p>Each trip keeps its own tickets, expenses and places</p></div><button class="btn" id="newTripBtn">+ New trip</button></div>
+          <div class="list" id="trip_list"></div>
+        </div></div>
+
+        <div class="screen" id="scr-trip"><div class="wrap">
 
         <section class="view on" id="v-sum">
           <div class="ph"><div><h2>Overview</h2><p id="sumLine">Your trip at a glance</p></div></div>
@@ -263,6 +280,8 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
           <div id="r_list" style="margin-top:18px"></div>
         </section>
 
+        </div></div>
+
       </div>
     </main>
     <nav class="bottom" id="bottom"></nav>
@@ -274,10 +293,7 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
 <script>
-const KEY='tripplanner_v1';
-let S={name:'',d1:'',d2:'',user:'',theme:'auto',accent:'',tickets:[],food:[],shop:[],places:[],legs:[]};
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY2='tripplanner_v2';const KEY1='tripplanner_v1';
 const $=id=>document.getElementById(id);
 const num=v=>parseFloat(v)||0;
 const inr=n=>'\u20B9'+(Math.round(n*100)/100).toLocaleString('en-IN');
@@ -286,6 +302,37 @@ const sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
 const fd=d=>{if(!d)return'';const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0].slice(2):d};
 const fh=h=>{const t=Math.round(h*60),a=Math.floor(t/60),b=t%60;return(a?a+' h ':'')+b+' min'};
 const todayD=new Date();const today=new Date(todayD.getTime()-todayD.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const genId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---- data layer: multiple trips, each a self-contained folder of data ---- */
+let APP;
+function blankApp(){return{user:'',theme:'auto',accent:'',trips:[],activeTripId:null}}
+function loadApp(){
+  let next=blankApp();
+  try{
+    const r=localStorage.getItem(KEY2);
+    if(r){next=Object.assign(next,JSON.parse(r))}
+    else{
+      const old=localStorage.getItem(KEY1);
+      if(old){
+        const o=JSON.parse(old);
+        next.user=o.user||'';next.theme=o.theme||'auto';next.accent=o.accent||'';
+        const hasData=o.name||o.d1||o.d2||(o.tickets&&o.tickets.length)||(o.food&&o.food.length)||(o.shop&&o.shop.length)||(o.places&&o.places.length)||(o.legs&&o.legs.length);
+        if(hasData)next.trips=[{id:genId(),name:o.name||'My trip',d1:o.d1||'',d2:o.d2||'',tickets:o.tickets||[],food:o.food||[],shop:o.shop||[],places:o.places||[],legs:o.legs||[]}];
+      }
+    }
+  }catch(e){}
+  if(!Array.isArray(next.trips))next.trips=[];
+  if(next.activeTripId&&!next.trips.some(t=>t.id===next.activeTripId))next.activeTripId=null;
+  APP=next;
+}
+loadApp();
+const save=()=>{try{localStorage.setItem(KEY2,JSON.stringify(APP))}catch(e){}};
+const trip=()=>APP.trips.find(t=>t.id===APP.activeTripId);
+
+let screen=APP.activeTripId?'trip':'list';
+let curTab='sum';
+let tripFormI=null;
 
 /* icons */
 const P={
@@ -306,7 +353,11 @@ const P={
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
  check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
  dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
- ul:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>'
+ ul:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',
+ chevron:'<path d="M9 18l6-6-6-6"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+ refresh:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.510 9a9 9 0 0114.850-3.360L23 10"/><path d="M1 14l4.640 4.360A9 9 0 0020.490 15"/>'
 };
 const ic=(n,c)=>`<svg class="i ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
@@ -321,47 +372,104 @@ $('cities').innerHTML=Object.keys(C).map(c=>`<option value="${c}">`).join('');
 $('r_mode').innerHTML=Object.keys(SPEED).map(m=>`<option>${m}</option>`).join('');
 $('r_mode').onchange=()=>{$('r_sp').value=SPEED[$('r_mode').value]};$('r_sp').value=SPEED.Car;
 
-/* theme + accent */
+/* theme + accent (global, applies to every trip) */
 const ACCENTS=['#3b5bdb','#0e7c86','#7048e8','#1b8a5a','#d1495b','#c9762a'];
 function applyLook(){
   const R=document.documentElement;
-  if(S.accent)R.style.setProperty('--acc',S.accent);else R.style.removeProperty('--acc');
-  if(S.theme==='light'||S.theme==='dark')R.dataset.theme=S.theme;else delete R.dataset.theme;
+  if(APP.accent)R.style.setProperty('--acc',APP.accent);else R.style.removeProperty('--acc');
+  if(APP.theme==='light'||APP.theme==='dark')R.dataset.theme=APP.theme;else delete R.dataset.theme;
   const dark=isDark();
   $('themeBtn').innerHTML=ic(dark?'sun':'moon');
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#151a22':'#ffffff';
 }
-const isDark=()=>S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const isDark=()=>APP.theme==='dark'||(APP.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);
-$('themeBtn').onclick=()=>{S.theme=isDark()?'light':'dark';save();applyLook()};
+$('themeBtn').onclick=()=>{APP.theme=isDark()?'light':'dark';save();applyLook()};
 
-/* navigation */
-const TABS=[['sum','Overview','home'],['tickets','Tickets','ticket'],['food','Food','food'],['shop','Shopping','bag'],['places','Places','pin'],['route','Route','route']];
-let cur='sum';
-function buildNav(){
-  const b=(t,cls)=>`<button class="navbtn ${t[0]===cur?'on':''}" data-go="${t[0]}" ${t[0]===cur?'aria-current="page"':''}>${ic(t[2])}<span>${t[1]}</span></button>`;
-  $('side').innerHTML=`<div class="brand"><div class="logo">${ic('plane')}</div>Trip Planner</div>`+TABS.map(b).join('')+`<div class="grow"></div><button class="navbtn" id="sideSet">${ic('gear')}<span>Settings</span></button>`;
-  $('bottom').innerHTML=TABS.map(b).join('');
-  $('side').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
-  $('bottom').querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
-  $('sideSet').onclick=openSettings;
-}
-function show(id){cur=id;TABS.forEach(t=>$('v-'+t[0]).classList.toggle('on',t[0]===id));buildNav();$('main').scrollTo(0,0)}
+/* top bar + navigation between the trip list and a trip's own dashboard */
 $('logoSm').innerHTML=ic('plane');
 $('setBtn').innerHTML=ic('gear');
-document.querySelectorAll('[data-add]').forEach(b=>{const k=b.dataset.add;b.innerHTML=ic('plus')+'<span>Add '+({tickets:'ticket',food:'expense',shop:'purchase',places:'place'}[k])+'</span>';b.onclick=()=>openForm(k)});
 $('setBtn').onclick=openSettings;
+$('backBtn').innerHTML=ic('back');
+$('backBtn').onclick=goList;
+$('refreshBtn').innerHTML=ic('refresh');
+$('refreshBtn').onclick=doRefresh;
+$('newTripBtn').innerHTML=ic('plus')+'<span>New trip</span>';
+$('newTripBtn').onclick=()=>openTripForm();
+
+function syncTop(){
+  const atTrip=screen==='trip';
+  $('backBtn').style.display=atTrip?'grid':'none';
+  $('logoSm').style.display=atTrip?'none':'grid';
+  if(atTrip){
+    const t=trip();
+    $('hTitle').textContent=(t&&t.name)||'Untitled trip';
+    $('hSub').textContent=t&&t.d1?fd(t.d1)+(t.d2?' to '+fd(t.d2):''):'Trip details';
+    document.title=((t&&t.name)||'Trip')+' | Trip Planner';
+  }else{
+    $('hTitle').textContent='Trip Planner';
+    $('hSub').textContent=APP.trips.length?APP.trips.length+' trip'+(APP.trips.length===1?'':'s')+(APP.user?' \u00B7 '+APP.user:''):(APP.user?'Hello, '+APP.user:'Plan tickets, expenses and routes');
+    document.title='Trip Planner';
+  }
+}
+function doRefresh(){
+  const b=$('refreshBtn');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+  loadApp();applyLook();syncInputs();syncTop();buildNav();render();
+  flash('Refreshed');
+}
+
+const TRIP_TABS=[['sum','Overview','home'],['tickets','Tickets','ticket'],['food','Food','food'],['shop','Shopping','bag'],['places','Places','pin'],['route','Route','route']];
+function buildNav(){
+  const atTrip=screen==='trip';
+  const allBtn=`<button class="navbtn ${screen==='list'?'on':''}" id="sideAll">${ic('list')}<span>All trips</span></button>`;
+  const tripNav=atTrip?`<div class="navdiv">${esc((trip()&&trip().name)||'Trip')}</div>`+TRIP_TABS.map(t=>`<button class="navbtn ${t[0]===curTab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join(''):'';
+  $('side').innerHTML=`<div class="brand">${ic('plane')}Trip Planner</div>${allBtn}${tripNav}<div class="grow"></div><button class="navbtn" id="sideSet">${ic('gear')}<span>Settings</span></button>`;
+  $('side').querySelector('#sideAll').onclick=goList;
+  $('side').querySelector('#sideSet').onclick=openSettings;
+  $('side').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+  $('bottom').style.display=atTrip?'flex':'none';
+  $('bottom').innerHTML=atTrip?TRIP_TABS.map(t=>`<button class="navbtn ${t[0]===curTab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join(''):'';
+  $('bottom').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+function show(id){
+  const idx=TRIP_TABS.findIndex(t=>t[0]===id);if(idx<0)return;
+  curTab=id;
+  TRIP_TABS.forEach(t=>$('v-'+t[0]).classList.toggle('on',t[0]===id));
+  buildNav();
+  $('scr-trip').scrollTo(0,0);
+}
+document.querySelectorAll('[data-add]').forEach(b=>{const k=b.dataset.add;b.innerHTML=ic('plus')+'<span>Add '+({tickets:'ticket',food:'expense',shop:'purchase',places:'place'}[k])+'</span>';b.onclick=()=>openForm(k)});
+
+function openTrip(id){
+  APP.activeTripId=id;screen='trip';save();
+  $('navstack').classList.add('at-trip');
+  syncInputs();syncTop();
+  curTab='sum';show('sum');
+  render();
+}
+function goList(){
+  screen='list';save();
+  $('navstack').classList.remove('at-trip');
+  syncTop();buildNav();render();
+}
+/* swipe right anywhere on a trip's dashboard goes back to the trip list */
+let tsx=0,tsy=0;
+$('scr-trip').addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
+$('scr-trip').addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
+  if(dx>70&&dx>Math.abs(dy)*1.6)goList();
+},{passive:true});
 
 /* toast */
 let tt;
 function flash(m,undo){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span>`+(undo?'<button id="undoBtn">Undo</button>':'');t.classList.add('on');if(undo)$('undoBtn').onclick=()=>{undo();t.classList.remove('on')};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?5000:2200)}
 
-/* data ops */
+/* generic commit for a trip's own tickets/food/shop/places/legs */
 function commit(){save();render()}
-function del(k,i){const snap=JSON.stringify(S[k]);S[k].splice(i,1);commit();flash('Deleted',()=>{S[k]=JSON.parse(snap);commit()})}
-function move(k,i,d){const a=S[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
+function del(k,i){const snap=JSON.stringify(trip()[k]);trip()[k].splice(i,1);commit();flash('Deleted',()=>{trip()[k]=JSON.parse(snap);commit()})}
+function move(k,i,d){const a=trip()[k],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];commit()}
 
-/* form sheet */
+/* add/edit sheet for tickets, food, shopping, places */
 const fld=(k,l,type,v,o={})=>{
   if(type==='select')return`<label class="fld ${o.full?'full':''}">${l}<select data-k="${k}">${o.opts.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`;
   if(type==='check')return`<label class="chk full"><input type="checkbox" data-k="${k}" ${v?'checked':''}>${l}</label>`;
@@ -383,45 +491,92 @@ const FORMS={
 };
 let formCtx=null;
 function openOv(html){$('sheet').innerHTML=html;$('ov').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('input:not([type=checkbox]):not([type=date]),select');if(f&&matchMedia('(hover:hover)').matches)f.focus()},50)}
-function closeOv(){$('ov').classList.remove('on');formCtx=null}
+function closeOv(){$('ov').classList.remove('on');formCtx=null;tripFormI=null}
 function openForm(key,i){
-  const F=FORMS[key],edit=i!=null,o=edit?S[key][i]:F.def();formCtx={key,i};
+  const F=FORMS[key],edit=i!=null,o=edit?trip()[key][i]:F.def();formCtx={key,i};
   openOv(`<div class="sh"><h2>${edit?'Edit':'Add'} ${F.name}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
   <form id="frm" class="grid" onsubmit="submitForm(event)">${F.html(o)}</form>
   <div class="acts"><button class="btn sec" onclick="closeOv()">Cancel</button><button class="btn" form="frm" type="submit">${edit?'Save changes':'Add'}</button></div>`);
 }
 function submitForm(e){e.preventDefault();const{key,i}=formCtx,F=FORMS[key],v={};
   $('sheet').querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.type==='checkbox'?x.checked:x.value);
-  const o=F.pick(v,i!=null?S[key][i]:null),err=F.ok(o);if(err){flash(err);return}
-  if(i!=null){S[key][i]=Object.assign({},S[key][i],o);flash('Changes saved')}else{S[key].push(o);flash('Added')}
+  const o=F.pick(v,i!=null?trip()[key][i]:null),err=F.ok(o);if(err){flash(err);return}
+  if(i!=null){trip()[key][i]=Object.assign({},trip()[key][i],o);flash('Changes saved')}else{trip()[key].push(o);flash('Added')}
   closeOv();commit()}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeOv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 
-/* settings sheet */
-function openSettings(){
-  const seg=[['auto','Auto'],['light','Light'],['dark','Dark']].map(o=>`<button type="button" class="${(S.theme||'auto')===o[0]?'on':''}" data-th="${o[0]}">${o[1]}</button>`).join('');
-  const sw=ACCENTS.map(c=>`<button type="button" class="sw ${((S.accent||ACCENTS[0])===c)?'sel':''}" data-ac="${c}" style="background:${c}" aria-label="Accent ${c}">${(S.accent||ACCENTS[0])===c?ic('check'):''}</button>`).join('');
-  openOv(`<div class="sh"><h2>Settings</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
-  <div class="sect"><label class="fld">Your name<input id="s_user" placeholder="e.g. Deep" value="${esc(S.user)}" autocomplete="off"></label></div>
-  <div class="sect"><div class="fld">Appearance</div><div class="seg" id="thSeg" style="margin-top:6px">${seg}</div></div>
-  <div class="sect"><div class="fld">Accent colour</div><div class="swatches" id="swRow">${sw}</div></div>
-  <div class="sect"><div class="fld">Backup</div>
-    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn sec" id="bkExp">${ic('dl')}Export data</button><button class="btn sec" id="bkImp">${ic('ul')}Import data</button></div>
-    <input type="file" id="bkFile" accept="application/json,.json" hidden></div>
-  <div class="sect"><button class="btn dng block" id="rstBtn">${ic('trash')}Erase all trip data</button></div>
-  <p class="note" style="margin:0">Everything is saved on this device only. There is no login, so use Export data to keep a backup or move to another device.</p>
-  <div class="acts"><button class="btn" onclick="closeOv()">Done</button></div>`);
-  $('s_user').oninput=e=>{S.user=e.target.value;save();renderHeader()};
-  $('thSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;save();applyLook();[...$('thSeg').children].forEach(x=>x.classList.toggle('on',x===b))};
-  $('swRow').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;S.accent=b.dataset.ac;save();applyLook();[...$('swRow').children].forEach(x=>{const s=x===b;x.classList.toggle('sel',s);x.innerHTML=s?ic('check'):''})};
-  $('bkExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='trip-planner-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-  $('bkImp').onclick=()=>$('bkFile').click();
-  $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=='object'||!d)throw 0;S=Object.assign({name:'',d1:'',d2:'',user:'',theme:'auto',accent:'',tickets:[],food:[],shop:[],places:[],legs:[]},d);syncInputs();applyLook();commit();closeOv();flash('Data imported')}catch(x){flash('That file could not be imported')}};r.readAsText(f)};
-  $('rstBtn').onclick=()=>{if(!confirm('Erase all tickets, expenses, places and routes? This cannot be undone.'))return;S={name:'',d1:'',d2:'',user:S.user,theme:S.theme,accent:S.accent,tickets:[],food:[],shop:[],places:[],legs:[]};syncInputs();commit();closeOv();flash('All trip data erased')};
+/* trip list (the "folder" picker) */
+function tripTotal(t){return sum(t.tickets,'cost')+sum(t.food,'amt')+sum(t.shop,'amt')}
+const tripTools=(i,n)=>`<div class="tools"><button class="tb" ${i===0?'disabled':''} onclick="event.stopPropagation();moveTrip(${i},-1)" aria-label="Move up">${ic('up')}</button><button class="tb" ${i===n-1?'disabled':''} onclick="event.stopPropagation();moveTrip(${i},1)" aria-label="Move down">${ic('down')}</button><button class="tb" onclick="event.stopPropagation();openTripForm(${i})" aria-label="Edit trip">${ic('edit')}</button><button class="tb d" onclick="event.stopPropagation();delTrip(${i})" aria-label="Delete trip">${ic('trash')}</button></div>`;
+function renderTripList(){
+  $('trip_list').innerHTML=APP.trips.length?APP.trips.map((t,i)=>{
+    const done=t.places.filter(p=>p.done).length;
+    const bits=[t.d1?fd(t.d1)+(t.d2?' \u2013 '+fd(t.d2):''):'No dates set'];
+    if(t.places.length)bits.push(done+'/'+t.places.length+' places');
+    return`<div class="row trip-row" data-open="${t.id}">
+      <div class="main">
+        <div class="info"><div class="ttl">${esc(t.name||'Untitled trip')}</div><div class="det">${bits.join(' \u00B7 ')}</div></div>
+        <div class="rt"><div class="amt">${inr(tripTotal(t))}</div></div>
+        <span class="chev">${ic('chevron')}</span>
+      </div>
+      ${tripTools(i,APP.trips.length)}
+    </div>`;
+  }).join(''):empty('list','No trips yet',"Tap New trip to start planning your first one.",'newTripBtn2');
+  $('trip_list').querySelectorAll('[data-open]').forEach(el=>{
+    el.addEventListener('click',e=>{if(e.target.closest('.tools'))return;openTrip(el.dataset.open)});
+  });
+  const nb=$('newTripBtn2');if(nb)nb.onclick=()=>openTripForm();
+}
+function moveTrip(i,d){const a=APP.trips,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderTripList()}
+function delTrip(i){
+  const removed=APP.trips[i],idx=i,wasActive=APP.activeTripId===removed.id;
+  APP.trips.splice(i,1);
+  if(wasActive){APP.activeTripId=null;if(screen==='trip'){goList();}}
+  save();renderTripList();
+  flash('Trip deleted',()=>{APP.trips.splice(idx,0,removed);save();renderTripList()});
+}
+function openTripForm(i){
+  const edit=i!=null,o=edit?APP.trips[i]:{name:'',d1:today,d2:''};tripFormI=edit?i:null;
+  openOv(`<div class="sh"><h2>${edit?'Edit trip':'New trip'}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
+  <form id="frmTrip" class="grid" onsubmit="submitTripForm(event)">
+    <label class="fld full">Trip name<input data-k="name" value="${esc(o.name)}" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
+    <label class="fld">Start date<input data-k="d1" type="date" value="${esc(o.d1)}"></label>
+    <label class="fld">End date<input data-k="d2" type="date" value="${esc(o.d2)}"></label>
+  </form>
+  <div class="acts"><button class="btn sec" onclick="closeOv()">Cancel</button><button class="btn" form="frmTrip" type="submit">${edit?'Save changes':'Create trip'}</button></div>`);
+}
+function submitTripForm(e){
+  e.preventDefault();const v={};$('sheet').querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.value);
+  const name=v.name.trim()||'Untitled trip';
+  if(tripFormI!=null){Object.assign(APP.trips[tripFormI],{name,d1:v.d1,d2:v.d2});save();closeOv();renderTripList();flash('Trip updated')}
+  else{const nt={id:genId(),name,d1:v.d1,d2:v.d2,tickets:[],food:[],shop:[],places:[],legs:[]};APP.trips.push(nt);save();closeOv();flash('Trip created');openTrip(nt.id)}
 }
 
-/* route */
+/* settings sheet (global: name, look, backup covers every trip) */
+function openSettings(){
+  const seg=[['auto','Auto'],['light','Light'],['dark','Dark']].map(o=>`<button type="button" class="${(APP.theme||'auto')===o[0]?'on':''}" data-th="${o[0]}">${o[1]}</button>`).join('');
+  const sw=ACCENTS.map(c=>`<button type="button" class="sw ${((APP.accent||ACCENTS[0])===c)?'sel':''}" data-ac="${c}" style="background:${c}" aria-label="Accent ${c}">${(APP.accent||ACCENTS[0])===c?ic('check'):''}</button>`).join('');
+  openOv(`<div class="sh"><h2>Settings</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
+  <div class="sect"><label class="fld">Your name<input id="s_user" placeholder="e.g. Deep" value="${esc(APP.user)}" autocomplete="off"></label></div>
+  <div class="sect"><div class="fld">Appearance</div><div class="seg" id="thSeg" style="margin-top:6px">${seg}</div></div>
+  <div class="sect"><div class="fld">Accent colour</div><div class="swatches" id="swRow">${sw}</div></div>
+  <div class="sect"><div class="fld">Backup (all trips)</div>
+    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><button class="btn sec" id="bkExp">${ic('dl')}Export data</button><button class="btn sec" id="bkImp">${ic('ul')}Import data</button></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden></div>
+  <div class="sect"><button class="btn dng block" id="rstBtn">${ic('trash')}Erase all trips</button></div>
+  <p class="note" style="margin:0">Everything is saved on this device only. There is no login, so use Export data to keep a backup or move to another device.</p>
+  <div class="acts"><button class="btn" onclick="closeOv()">Done</button></div>`);
+  $('s_user').oninput=e=>{APP.user=e.target.value;save();syncTop()};
+  $('thSeg').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;APP.theme=b.dataset.th;save();applyLook();[...$('thSeg').children].forEach(x=>x.classList.toggle('on',x===b))};
+  $('swRow').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;APP.accent=b.dataset.ac;save();applyLook();[...$('swRow').children].forEach(x=>{const s=x===b;x.classList.toggle('sel',s);x.innerHTML=s?ic('check'):''})};
+  $('bkExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(APP,null,1)],{type:'application/json'}));a.download='trip-planner-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('bkImp').onclick=()=>$('bkFile').click();
+  $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.trips))throw 0;APP=Object.assign(blankApp(),d);if(APP.activeTripId&&!APP.trips.some(t=>t.id===APP.activeTripId))APP.activeTripId=null;screen=APP.activeTripId?'trip':'list';save();applyLook();syncInputs();syncTop();buildNav();closeOv();render();flash('Data imported')}catch(x){flash('That file could not be imported')}};r.readAsText(f)};
+  $('rstBtn').onclick=()=>{if(!confirm('Erase ALL trips and their data? This cannot be undone.'))return;APP.trips=[];APP.activeTripId=null;save();closeOv();goList();flash('All trips erased')};
+}
+
+/* route (per trip) */
 let curLeg=null,editingLeg=null;
 function calc(){
   const f=$('r_from').value.trim(),t=$('r_to').value.trim(),m=$('r_mode').value;
@@ -434,66 +589,68 @@ function calc(){
   $('r_res').innerHTML=`<h3>Result</h3><div class="big">${km} km</div><div style="margin-top:6px;font-weight:600">${fh(h)} <span style="font-weight:400;color:var(--mut)">by ${esc(m.toLowerCase())} at ${sp} km/h</span></div>${est?'<div class="sm">Estimated road distance (straight line plus 25%).</div>':''}
   <div style="display:grid;gap:8px;margin-top:14px"><button class="btn" id="addLegBtn">${editingLeg!=null?'Save changes':'Add to route list'}</button>${f&&t?`<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Exact route in Google Maps</a>`:''}</div>`;
   $('addLegBtn').onclick=addLeg}
-function addLeg(){if(!curLeg)return;if(editingLeg!=null){S.legs[editingLeg]=curLeg;editingLeg=null;flash('Route updated')}else{S.legs.push(curLeg);flash('Added to route list')}commit()}
-function editLeg(i){const l=S.legs[i];editingLeg=i;$('r_from').value=l.from;$('r_to').value=l.to;$('r_mode').value=l.mode;$('r_sp').value=Math.round(l.km/l.h)||SPEED[l.mode];$('r_km').value=l.km;calc();show('route')}
+function addLeg(){if(!curLeg)return;if(editingLeg!=null){trip().legs[editingLeg]=curLeg;editingLeg=null;flash('Route updated')}else{trip().legs.push(curLeg);flash('Added to route list')}commit()}
+function editLeg(i){const l=trip().legs[i];editingLeg=i;$('r_from').value=l.from;$('r_to').value=l.to;$('r_mode').value=l.mode;$('r_sp').value=Math.round(l.km/l.h)||SPEED[l.mode];$('r_km').value=l.km;calc();show('route')}
 $('calcBtn').onclick=calc;
 
-/* inputs on overview */
-function syncInputs(){$('s_name').value=S.name;$('s_d1').value=S.d1;$('s_d2').value=S.d2}
-$('s_name').oninput=e=>{S.name=e.target.value;save();renderHeader()};
-$('s_d1').oninput=e=>{S.d1=e.target.value;save();render()};
-$('s_d2').oninput=e=>{S.d2=e.target.value;save();render()};
-syncInputs();
+/* trip details inputs on the Overview tab */
+function syncInputs(){if(screen==='trip'&&trip()){$('s_name').value=trip().name;$('s_d1').value=trip().d1;$('s_d2').value=trip().d2}}
+$('s_name').oninput=e=>{trip().name=e.target.value;save();syncTop();render()};
+$('s_d1').oninput=e=>{trip().d1=e.target.value;save();syncTop();render()};
+$('s_d2').oninput=e=>{trip().d2=e.target.value;save();syncTop();render()};
 
-/* render */
+/* shared render helpers */
 const tools=(k,i,n)=>`<div class="tools"><button class="tb" ${i===0?'disabled':''} onclick="move('${k}',${i},-1)" aria-label="Move up">${ic('up')}</button><button class="tb" ${i===n-1?'disabled':''} onclick="move('${k}',${i},1)" aria-label="Move down">${ic('down')}</button><button class="tb" onclick="${k==='legs'?`editLeg(${i})`:`openForm('${k}',${i})`}" aria-label="Edit">${ic('edit')}</button><button class="tb d" onclick="del('${k}',${i})" aria-label="Delete">${ic('trash')}</button></div>`;
-const empty=(icn,t,s)=>`<div class="empty"><div class="eic">${ic(icn)}</div><b>${t}</b>${s}</div>`;
+function empty(icn,t,s,btnId){return`<div class="empty"><div class="eic">${ic(icn)}</div><b>${t}</b>${s}${btnId?`<div><button class="btn" id="${btnId}">${ic('plus')}New trip</button></div>`:''}</div>`}
 const pill=(k,v)=>`<div class="pill"><div class="k">${k}</div><div class="v">${v}</div></div>`;
 
-function renderHeader(){
-  const nm=S.name||'Trip Planner';$('hTitle').textContent=nm;
-  let sub=S.d1?fd(S.d1)+(S.d2?' to '+fd(S.d2):''):(S.user?'Welcome, '+S.user:'Plan tickets, expenses and routes');
-  $('hSub').textContent=sub;document.title=S.name?S.name+' | Trip Planner':'Trip Planner'}
 function dayLine(){
-  const p=s=>s?new Date(s+'T00:00:00'):null,a=p(S.d1),b=p(S.d2),t=new Date(today+'T00:00:00'),D=864e5;
+  const t=trip();if(!t)return'';
+  const p=s=>s?new Date(s+'T00:00:00'):null,a=p(t.d1),b=p(t.d2),td=new Date(today+'T00:00:00'),D=864e5;
   if(!a)return'Set your trip dates to see a countdown';
-  const left=Math.round((a-t)/D);
+  const left=Math.round((a-td)/D);
   if(left>0)return left+(left===1?' day':' days')+' to go';
-  if(b&&t>b)return'Trip completed';
-  const n=Math.round((t-a)/D)+1,tot=b?Math.round((b-a)/D)+1:0;
-  return tot?`Day ${n} of ${tot}`:`Day ${n}`}
+  if(b&&td>b)return'Trip completed';
+  const n=Math.round((td-a)/D)+1,tot=b?Math.round((b-a)/D)+1:0;
+  return tot?`Day ${n} of ${tot}`:`Day ${n}`;
+}
 
-function render(){
-  renderHeader();
-  const tT=sum(S.tickets,'cost'),paid=S.tickets.filter(t=>t.paid).reduce((a,t)=>a+(+t.cost||0),0),fT=sum(S.food,'amt'),hT=sum(S.shop,'amt'),G=tT+fT+hT;
-  const done=S.places.filter(p=>p.done).length,km=sum(S.legs,'km'),hr=sum(S.legs,'h');
-  const hello=S.user?'Hello, '+esc(S.user)+'. ':'';
+function renderTripDashboard(){
+  const t=trip();if(!t)return;
+  const tT=sum(t.tickets,'cost'),paid=t.tickets.filter(x=>x.paid).reduce((a,x)=>a+(+x.cost||0),0),fT=sum(t.food,'amt'),hT=sum(t.shop,'amt'),G=tT+fT+hT;
+  const done=t.places.filter(p=>p.done).length,km=sum(t.legs,'km'),hr=sum(t.legs,'h');
+  const hello=APP.user?'Hello, '+esc(APP.user)+'. ':'';
   $('sumLine').innerHTML=hello+dayLine();
-  $('hero').innerHTML=`<div class="lbl">Total trip cost</div><div class="amt">${inr(G)}</div><div class="meta">${esc(S.name||'Untitled trip')} \u00B7 ${dayLine()}</div>`;
+  $('hero').innerHTML=`<div class="lbl">Total trip cost</div><div class="amt">${inr(G)}</div><div class="meta">${esc(t.name||'Untitled trip')} \u00B7 ${dayLine()}</div>`;
   const parts=[['Tickets',tT,'tickets','var(--c1)'],['Food',fT,'food','var(--c2)'],['Shopping',hT,'shop','var(--c3)']];
   $('brk').innerHTML=(G?`<div class="stack">${parts.map(p=>`<i style="width:${p[1]/G*100}%;background:${p[3]}"></i>`).join('')}</div>`:'<div class="stack"></div>')+
     `<div class="legend">${parts.map(p=>`<button class="lg" data-go2="${p[2]}"><span class="dot" style="background:${p[3]}"></span><span class="n">${p[0]}</span><span class="v">${inr(p[1])}</span><span class="p">${G?Math.round(p[1]/G*100):0}%</span></button>`).join('')}</div>`;
   $('brk').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
   const tl=(k,v,go)=>`<button class="tile" data-go2="${go}"><div class="k">${k}</div><div class="v">${v}</div></button>`;
-  $('tiles').innerHTML=tl('Tickets paid',inr(paid),'tickets')+tl('Tickets to pay',inr(tT-paid),'tickets')+tl('Places visited',done+' of '+S.places.length,'places')+tl('Route total',km+' km, '+fh(hr),'route');
+  $('tiles').innerHTML=tl('Tickets paid',inr(paid),'tickets')+tl('Tickets to pay',inr(tT-paid),'tickets')+tl('Places visited',done+' of '+t.places.length,'places')+tl('Route total',km+' km, '+fh(hr),'route');
   $('tiles').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
 
   $('t_sum').innerHTML=pill('Total',inr(tT))+pill('Paid',inr(paid))+pill('To pay',inr(tT-paid));
-  $('t_list').innerHTML=S.tickets.length?S.tickets.map((t,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(t.from||'?')} \u2192 ${esc(t.to||'?')}</div><div class="det"><span class="mode">${esc(t.mode)}</span>${fd(t.df)}${t.dt?' to '+fd(t.dt):''}</div>${t.no?`<div class="det">Ticket ${esc(t.no)}</div>`:''}</div><div class="rt"><div class="amt">${inr(t.cost)}</div><button class="badge ${t.paid?'ok':'warn'}" onclick="S.tickets[${i}].paid=!S.tickets[${i}].paid;commit()" aria-label="Toggle paid status">${t.paid?'Paid':'To pay'}</button></div></div>${tools('tickets',i,S.tickets.length)}</div>`).join(''):empty('ticket','No tickets yet','Use Add ticket to record your first booking.');
+  $('t_list').innerHTML=t.tickets.length?t.tickets.map((x,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(x.from||'?')} \u2192 ${esc(x.to||'?')}</div><div class="det"><span class="mode">${esc(x.mode)}</span>${fd(x.df)}${x.dt?' to '+fd(x.dt):''}</div>${x.no?`<div class="det">Ticket ${esc(x.no)}</div>`:''}</div><div class="rt"><div class="amt">${inr(x.cost)}</div><button class="badge ${x.paid?'ok':'warn'}" onclick="trip().tickets[${i}].paid=!trip().tickets[${i}].paid;commit()" aria-label="Toggle paid status">${x.paid?'Paid':'To pay'}</button></div></div>${tools('tickets',i,t.tickets.length)}</div>`).join(''):empty('ticket','No tickets yet','Use Add ticket to record your first booking.');
 
-  $('f_sum').innerHTML=MEALS.map(k=>pill(k,inr(S.food.filter(f=>f.type===k).reduce((a,f)=>a+(+f.amt||0),0)))).join('')+pill('All food',inr(fT));
-  $('f_list').innerHTML=S.food.length?S.food.map((f,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(f.type)}</div><div class="det">${fd(f.d)}${f.note?' \u00B7 '+esc(f.note):''}</div></div><div class="amt">${inr(f.amt)}</div></div>${tools('food',i,S.food.length)}</div>`).join(''):empty('food','No food expenses yet','Use Add expense to log a meal.');
+  $('f_sum').innerHTML=MEALS.map(k=>pill(k,inr(t.food.filter(f=>f.type===k).reduce((a,f)=>a+(+f.amt||0),0)))).join('')+pill('All food',inr(fT));
+  $('f_list').innerHTML=t.food.length?t.food.map((f,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(f.type)}</div><div class="det">${fd(f.d)}${f.note?' \u00B7 '+esc(f.note):''}</div></div><div class="amt">${inr(f.amt)}</div></div>${tools('food',i,t.food.length)}</div>`).join(''):empty('food','No food expenses yet','Use Add expense to log a meal.');
 
-  $('h_sum').innerHTML=pill('Items',S.shop.length)+pill('Total spent',inr(hT));
-  $('h_list').innerHTML=S.shop.length?S.shop.map((s,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(s.item||'Item')}</div><div class="det">${fd(s.d)}</div></div><div class="amt">${inr(s.amt)}</div></div>${tools('shop',i,S.shop.length)}</div>`).join(''):empty('bag','No purchases yet','Use Add purchase to record shopping.');
+  $('h_sum').innerHTML=pill('Items',t.shop.length)+pill('Total spent',inr(hT));
+  $('h_list').innerHTML=t.shop.length?t.shop.map((s,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(s.item||'Item')}</div><div class="det">${fd(s.d)}</div></div><div class="amt">${inr(s.amt)}</div></div>${tools('shop',i,t.shop.length)}</div>`).join(''):empty('bag','No purchases yet','Use Add purchase to record shopping.');
 
-  const pc=S.places.length?Math.round(done/S.places.length*100):0;
-  $('p_prog').textContent=S.places.length?`${done} of ${S.places.length} visited`:'No places added yet';$('p_pct').textContent=S.places.length?pc+'%':'';$('p_bar').style.width=pc+'%';
-  $('p_list').innerHTML=S.places.length?S.places.map((p,i)=>`<div class="row"><div class="place"><input type="checkbox" aria-label="Mark ${esc(p.name)} visited" ${p.done?'checked':''} onchange="S.places[${i}].done=this.checked;commit()"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div>${tools('places',i,S.places.length)}</div>`).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
+  const pc=t.places.length?Math.round(done/t.places.length*100):0;
+  $('p_prog').textContent=t.places.length?`${done} of ${t.places.length} visited`:'No places added yet';$('p_pct').textContent=t.places.length?pc+'%':'';$('p_bar').style.width=pc+'%';
+  $('p_list').innerHTML=t.places.length?t.places.map((p,i)=>`<div class="row"><div class="place"><input type="checkbox" aria-label="Mark ${esc(p.name)} visited" ${p.done?'checked':''} onchange="trip().places[${i}].done=this.checked;commit()"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div>${tools('places',i,t.places.length)}</div>`).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
 
-  $('r_list').innerHTML=S.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)}</p></div></div><div class="list">${S.legs.map((l,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(l.from||'?')} \u2192 ${esc(l.to||'?')}</div><div class="det"><span class="mode">${esc(l.mode)}</span>${fh(l.h)}</div></div><div class="amt">${l.km} km</div></div>${tools('legs',i,S.legs.length)}</div>`).join('')}</div>`:'';
+  $('r_list').innerHTML=t.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)}</p></div></div><div class="list">${t.legs.map((l,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(l.from||'?')} \u2192 ${esc(l.to||'?')}</div><div class="det"><span class="mode">${esc(l.mode)}</span>${fh(l.h)}</div></div><div class="amt">${l.km} km</div></div>${tools('legs',i,t.legs.length)}</div>`).join('')}</div>`:'';
 }
-applyLook();buildNav();render();
+
+function render(){if(screen==='list')renderTripList();else renderTripDashboard()}
+
+/* init */
+if(screen==='trip'){$('navstack').classList.add('at-trip');syncInputs()}
+applyLook();syncTop();buildNav();render();
 </script>
 </body>
 </html>
