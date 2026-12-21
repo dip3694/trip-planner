@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip Planner</title>
+<meta name="theme-color" content="#0e7c86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip Planner">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c86'/%3E%3Ctext x='50' y='66' font-size='54' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A trip planning and travel expense tracker. Add tickets with cost and paid status, food, shopping, a places-to-visit checklist, and a route distance and travel time calculator for Indian cities. Mobile-friendly, saves on the device. Similar to a travel budget app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eaf0f2;--card:#fff;--ink:#12263a;--mut:#5f7183;--line:#d5dee4;--acc:#0e7c86;--accink:#fff;--ok:#12783f;--okbg:#dff3e7;--warn:#a8480f;--warnbg:#fde9dc;--bar:#cfe4e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#27394618;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#12362200;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1820;--card:#15252f;--ink:#e6eef3;--mut:#8ea3b3;--line:#28404e;--acc:#4cc3cd;--accink:#04181b;--ok:#6ee0a0;--okbg:#15402a;--warn:#ffb27d;--warnbg:#47260f;--bar:#1f4048;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:18px 16px 6px;max-width:640px;margin:0 auto}
+header h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:640px;margin:0 auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .pill{position:absolute;top:8px;bottom:8px;left:0;width:0;background:var(--acc);border-radius:999px;transition:transform .36s cubic-bezier(.22,1,.36,1),width .36s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
+nav button{position:relative;z-index:1;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;transition:color .22s,border-color .22s}
+nav button.on{background:transparent;color:var(--accink);border-color:transparent}
+main{max-width:640px;margin:0 auto;padding:6px 16px 40px}
+.panel{display:none}.panel.on{display:block}.panel.enter{animation:slideIn .34s cubic-bezier(.22,1,.36,1)}@keyframes slideIn{from{opacity:0;transform:translateX(var(--sx,16px))}to{opacity:1;transform:translateX(0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mut);font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:16px Manrope,system-ui,sans-serif;min-width:0}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label.chk{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px;color:var(--ink)}
+label.chk input{width:20px;height:20px;margin:0}
+.btn{display:inline-block;border:0;background:var(--acc);color:var(--accink);padding:11px 16px;border-radius:10px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:4px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.item .l{flex:1;min-width:0}.item .l b{display:block;overflow-wrap:anywhere}
+.item small,.mut{color:var(--mut);font-size:13px}
+.item .r{text-align:right}
+.tk{border-left:4px solid var(--acc);border-radius:4px 12px 12px 4px;position:relative}
+.tk .r{border-left:2px dashed var(--line);padding-left:12px}
+.tag{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}
+.x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+.empty{color:var(--mut);text-align:center;margin:18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.chip b{display:block;font-size:15px}
+.total{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.srow{margin:12px 0 0}.srow div{display:flex;justify-content:space-between;font-weight:600}
+.bar{height:8px;background:var(--bar);border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.pl input{width:22px;height:22px;margin:0}.pl span{flex:1;overflow-wrap:anywhere}.pl span.done{text-decoration:line-through;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}nav .pill{transition:none}.panel.enter{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>✈️ Trip Planner</h1></header>
+<nav id="tabs"></nav>
+<main>
+
+<section class="panel on" id="p-sum">
+ <div class="card">
+  <label>Trip name<input id="s_name" placeholder="e.g. Mumbai trip" oninput="S.name=this.value;save()"></label>
+  <div class="grid" style="margin-top:10px">
+   <label>Start date<input type="date" id="s_d1" oninput="S.d1=this.value;save()"></label>
+   <label>End date<input type="date" id="s_d2" oninput="S.d2=this.value;save()"></label>
+  </div>
+ </div>
+ <div class="card" id="s_box"></div>
+ <button class="btn ghost sm" id="rst" onclick="reset()">Erase all trip data</button>
+ <p class="mut">Your data is saved on this phone or browser only.</p>
+</section>
+
+<section class="panel" id="p-tickets">
+ <div class="card">
+  <h2>Add ticket</h2>
+  <div class="grid">
+   <label>Date from<input type="date" id="t_df"></label>
+   <label>Date to<input type="date" id="t_dt"></label>
+   <label>Place from<input id="t_from" list="cities" placeholder="City"></label>
+   <label>Place to<input id="t_to" list="cities" placeholder="City"></label>
+   <label>Way to go<select id="t_mode"></select></label>
+   <label>Ticket no.<input id="t_no" placeholder="PNR / number"></label>
+  </div>
+  <label style="margin-top:10px">Ticket cost (₹)<input type="number" inputmode="decimal" id="t_cost" placeholder="0"></label>
+  <label class="chk"><input type="checkbox" id="t_paid"> Already paid</label>
+  <button class="btn" onclick="addTicket()">Add ticket</button>
+ </div>
+ <div id="t_list"></div>
+</section>
+
+<section class="panel" id="p-food">
+ <div class="card">
+  <h2>Add food expense</h2>
+  <div class="grid">
+   <label>Date<input type="date" id="f_d"></label>
+   <label>Meal<select id="f_type"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Other</option></select></label>
+   <label>Amount (₹)<input type="number" inputmode="decimal" id="f_amt" placeholder="0"></label>
+   <label>Note<input id="f_note" placeholder="Optional"></label>
+  </div>
+  <button class="btn" onclick="addFood()">Add food</button>
+ </div>
+ <div class="chips" id="f_chips"></div>
+ <div id="f_list"></div>
+</section>
+
+<section class="panel" id="p-shop">
+ <div class="card">
+  <h2>Add shopping</h2>
+  <div class="grid">
+   <label>Date<input type="date" id="h_d"></label>
+   <label>Amount (₹)<input type="number" inputmode="decimal" id="h_amt" placeholder="0"></label>
+  </div>
+  <label style="margin-top:10px">Item<input id="h_item" placeholder="What did you buy?"></label>
+  <button class="btn" onclick="addShop()">Add shopping</button>
+ </div>
+ <div id="h_list"></div>
+</section>
+
+<section class="panel" id="p-places">
+ <div class="card">
+  <h2>Places to visit</h2>
+  <label>Place name<input id="p_name" placeholder="e.g. Gateway of India" onkeydown="if(event.key==='Enter')addPlace()"></label>
+  <button class="btn" onclick="addPlace()">Add place</button>
+  <p class="mut" id="p_prog"></p>
+ </div>
+ <div id="p_list"></div>
+</section>
+
+<section class="panel" id="p-route">
+ <div class="card">
+  <h2>Route distance and time</h2>
+  <div class="grid">
+   <label>From<input id="r_from" list="cities" placeholder="City"></label>
+   <label>To<input id="r_to" list="cities" placeholder="City"></label>
+   <label>Way to go<select id="r_mode"></select></label>
+   <label>Speed (km/h)<input type="number" inputmode="decimal" id="r_sp"></label>
+  </div>
+  <label style="margin-top:10px">Distance in km (optional, overrides estimate)<input type="number" inputmode="decimal" id="r_km" placeholder="Leave empty to estimate"></label>
+  <button class="btn" onclick="calc()">Calculate</button>
+  <div id="r_res" style="margin-top:12px"></div>
+ </div>
+ <div id="r_list"></div>
+</section>
+
+</main>
+<datalist id="cities"></datalist>
+<div id="toast"></div>
+
+<script>
+const KEY='tripplanner_v1';
+let S={name:'',d1:'',d2:'',tickets:[],food:[],shop:[],places:[],legs:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const num=v=>parseFloat(v)||0;
+const inr=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0);
+const fd=d=>{if(!d)return'';const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)};
+const fh=h=>{const t=Math.round(h*60),a=Math.floor(t/60),b=t%60;return(a?a+' h ':'')+b+' min'};
+const today=new Date().toISOString().slice(0,10);
+let tt;function flash(m){const t=$('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2200)}
+
+const C={Mumbai:[19.076,72.878],Delhi:[28.614,77.209],Ahmedabad:[23.023,72.572],Surat:[21.17,72.831],Vadodara:[22.307,73.181],Rajkot:[22.304,70.802],Morbi:[22.817,70.837],Gandhidham:[23.075,70.133],Bhuj:[23.242,69.666],Kandla:[23.033,70.217],Mundra:[22.839,69.722],Jamnagar:[22.47,70.066],Bhavnagar:[21.765,72.151],Dwarka:[22.239,68.968],Somnath:[20.888,70.401],"Mount Abu":[24.593,72.708],Jaipur:[26.912,75.787],Udaipur:[24.585,73.712],Jodhpur:[26.239,73.024],Pune:[18.52,73.857],Goa:[15.499,73.828],Bengaluru:[12.972,77.594],Chennai:[13.083,80.271],Hyderabad:[17.385,78.487],Kolkata:[22.573,88.364],Lucknow:[26.847,80.947],Agra:[27.177,78.008],Varanasi:[25.317,82.973],Amritsar:[31.634,74.872],Chandigarh:[30.733,76.779],Shimla:[31.105,77.173],Manali:[32.24,77.189],Indore:[22.72,75.858],Bhopal:[23.26,77.413],Nagpur:[21.146,79.088],Kochi:[9.931,76.267],Mysuru:[12.296,76.639],Srinagar:[34.084,74.797],Rishikesh:[30.087,78.268],Haridwar:[29.946,78.164]};
+const CL={};Object.keys(C).forEach(k=>CL[k.toLowerCase()]=k);
+const SPEED={Car:55,Bus:45,Train:50,Bike:45,Flight:650,Other:40};
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,p=r(b[0]-a[0]),q=r(b[1]-a[1]);const h=Math.sin(p/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+
+const TABS=[['sum','Summary'],['tickets','Tickets'],['food','Food'],['shop','Shopping'],['places','Places'],['route','Route']];
+let curIdx=0;
+function movePill(){const b=$('tab-'+TABS[curIdx][0]);const p=$('navpill');if(!b||!p)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft}px)`}
+function show(id){const idx=TABS.findIndex(t=>t[0]===id);if(idx<0)return;const dir=idx>curIdx?1:(idx<curIdx?-1:0);curIdx=idx;
+ TABS.forEach((t,i)=>{$('p-'+t[0]).classList.toggle('on',i===idx);$('tab-'+t[0]).classList.toggle('on',i===idx)});
+ const panel=$('p-'+id);panel.style.setProperty('--sx',dir>0?'18px':dir<0?'-18px':'0px');panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter');
+ movePill();const btn=$('tab-'+id);if(btn)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});window.scrollTo(0,0)}
+$('tabs').innerHTML='<div class="pill" id="navpill"></div>'+TABS.map(t=>`<button id="tab-${t[0]}" class="${t[0]==='sum'?'on':''}" onclick="show('${t[0]}')">${t[1]}</button>`).join('');
+requestAnimationFrame(movePill);window.addEventListener('resize',movePill);
+let tsx=0,tsy=0;const mainEl=document.querySelector('main');
+mainEl.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
+mainEl.addEventListener('touchend',e=>{const t=e.changedTouches[0];const dx=t.clientX-tsx,dy=t.clientY-tsy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){let ni=curIdx+(dx<0?1:-1);ni=Math.max(0,Math.min(TABS.length-1,ni));if(ni!==curIdx)show(TABS[ni][0])}},{passive:true});
+$('cities').innerHTML=Object.keys(C).map(c=>`<option value="${c}">`).join('');
+$('t_mode').innerHTML=['Train','Bus','Flight','Car','Bike','Taxi','Ship','Other'].map(m=>`<option>${m}</option>`).join('');
+$('r_mode').innerHTML=Object.keys(SPEED).map(m=>`<option>${m}</option>`).join('');
+$('r_mode').onchange=()=>{$('r_sp').value=SPEED[$('r_mode').value]};$('r_sp').value=SPEED.Car;
+['t_df','f_d','h_d'].forEach(i=>$(i).value=today);
+$('s_name').value=S.name;$('s_d1').value=S.d1;$('s_d2').value=S.d2;
+
+function commit(){save();render()}
+function del(k,i){S[k].splice(i,1);commit()}
+function addTicket(){const c=num($('t_cost').value);
+ const t={df:$('t_df').value,dt:$('t_dt').value,from:$('t_from').value.trim(),to:$('t_to').value.trim(),mode:$('t_mode').value,no:$('t_no').value.trim(),cost:c,paid:$('t_paid').checked};
+ if(!t.from&&!t.to&&!c){flash('Enter a place or a cost first');return}
+ S.tickets.push(t);['t_dt','t_no','t_from','t_to','t_cost'].forEach(i=>$(i).value='');$('t_paid').checked=false;commit();flash('Ticket added')}
+function tg(i){S.tickets[i].paid=!S.tickets[i].paid;commit()}
+function addFood(){const a=num($('f_amt').value);if(!a){flash('Enter the amount');return}
+ S.food.push({d:$('f_d').value,type:$('f_type').value,amt:a,note:$('f_note').value.trim()});$('f_amt').value='';$('f_note').value='';commit();flash('Food added')}
+function addShop(){const a=num($('h_amt').value),n=$('h_item').value.trim();if(!a&&!n){flash('Enter an item or amount');return}
+ S.shop.push({d:$('h_d').value,item:n,amt:a});$('h_amt').value='';$('h_item').value='';commit();flash('Shopping added')}
+function addPlace(){const n=$('p_name').value.trim();if(!n){flash('Enter a place name');return}
+ S.places.push({name:n,done:false});$('p_name').value='';commit()}
+function addLeg(){if(!cur)return;S.legs.push(cur);commit();flash('Added to route list')}
+
+let cur=null;
+function calc(){
+ const f=$('r_from').value.trim(),t=$('r_to').value.trim(),m=$('r_mode').value;
+ let km=num($('r_km').value),est=false;
+ if(!km){const a=C[CL[f.toLowerCase()]],b=C[CL[t.toLowerCase()]];
+  if(!a||!b){cur=null;$('r_res').innerHTML='<p class="empty">Pick both places from the list, or type the distance in km.</p>';return}
+  km=Math.round(hav(a,b)*(m==='Flight'?1:1.25));est=true}
+ const sp=num($('r_sp').value)||SPEED[m],h=km/sp;
+ cur={from:f,to:t,km,mode:m,h};
+ $('r_res').innerHTML=`<div class="big">${km} km</div><div><b>${fh(h)}</b> by ${m.toLowerCase()} at ${sp} km/h</div>${est?'<small class="mut">Estimated road distance (straight line plus 25%).</small>':''}<div style="margin-top:8px"><button class="btn" onclick="addLeg()">Add to route list</button>${f&&t?`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Exact route in Google Maps</a>`:''}</div>`}
+
+let rc=0;
+function reset(){const b=$('rst');if(!rc){rc=1;b.textContent='Tap again to erase everything';setTimeout(()=>{rc=0;b.textContent='Erase all trip data'},4000);return}
+ S={name:'',d1:'',d2:'',tickets:[],food:[],shop:[],places:[],legs:[]};rc=0;b.textContent='Erase all trip data';$('s_name').value='';$('s_d1').value='';$('s_d2').value='';commit();flash('All data erased')}
+
+function render(){
+ const tT=sum(S.tickets,'cost'),paid=S.tickets.filter(t=>t.paid).reduce((a,t)=>a+t.cost,0),fT=sum(S.food,'amt'),hT=sum(S.shop,'amt'),G=tT+fT+hT;
+ const row=(l,v)=>`<div class="srow"><div><span>${l}</span><span>${inr(v)}</span></div><div class="bar"><i style="width:${G?Math.round(v/G*100):0}%"></i></div></div>`;
+ const done=S.places.filter(p=>p.done).length,km=sum(S.legs,'km'),hr=sum(S.legs,'h');
+ $('s_box').innerHTML=`<span class="mut">Total trip cost</span><div class="total">${inr(G)}</div>${row('Tickets',tT)}${row('Food',fT)}${row('Shopping',hT)}
+ <div class="chips" style="margin-top:14px"><span class="chip">Tickets paid<b>${inr(paid)}</b></span><span class="chip">Tickets to pay<b>${inr(tT-paid)}</b></span><span class="chip">Places visited<b>${done} of ${S.places.length}</b></span><span class="chip">Route total<b>${km} km, ${fh(hr)}</b></span></div>`;
+
+ $('t_list').innerHTML=S.tickets.map((t,i)=>`<div class="item tk"><div class="l"><b>${esc(t.from||'?')} to ${esc(t.to||'?')}</b><small>${fd(t.df)}${t.dt?' to '+fd(t.dt):''}</small><small style="display:block">${esc(t.mode)}${t.no?', ticket '+esc(t.no):''}</small></div><div class="r"><b>${inr(t.cost)}</b><br><span class="tag ${t.paid?'ok':'warn'}" onclick="tg(${i})">${t.paid?'Paid':'To pay'}</span></div><button class="x" aria-label="Delete ticket" onclick="del('tickets',${i})">×</button></div>`).join('')||'<p class="empty">No tickets yet. Add your first ticket above.</p>';
+
+ const ty=['Breakfast','Lunch','Dinner','Other'];
+ $('f_chips').innerHTML=ty.map(k=>`<span class="chip">${k}<b>${inr(S.food.filter(f=>f.type===k).reduce((a,f)=>a+f.amt,0))}</b></span>`).join('')+`<span class="chip">All food<b>${inr(fT)}</b></span>`;
+ $('f_list').innerHTML=S.food.map((f,i)=>`<div class="item"><div class="l"><b>${f.type}</b><small>${fd(f.d)}${f.note?', '+esc(f.note):''}</small></div><b>${inr(f.amt)}</b><button class="x" aria-label="Delete" onclick="del('food',${i})">×</button></div>`).join('')||'<p class="empty">No food expenses yet.</p>';
+
+ $('h_list').innerHTML=(S.shop.length?`<p class="mut">Shopping total: <b>${inr(hT)}</b></p>`:'')+S.shop.map((s,i)=>`<div class="item"><div class="l"><b>${esc(s.item||'Item')}</b><small>${fd(s.d)}</small></div><b>${inr(s.amt)}</b><button class="x" aria-label="Delete" onclick="del('shop',${i})">×</button></div>`).join('')||'<p class="empty">No shopping yet.</p>';
+
+ $('p_prog').textContent=S.places.length?`${done} of ${S.places.length} visited`:'Add the places you want to see.';
+ $('p_list').innerHTML=S.places.map((p,i)=>`<div class="item pl"><input type="checkbox" aria-label="Visited" ${p.done?'checked':''} onchange="S.places[${i}].done=this.checked;commit()"><span class="${p.done?'done':''}">${esc(p.name)}</span><button class="x" aria-label="Delete" onclick="del('places',${i})">×</button></div>`).join('');
+
+ $('r_list').innerHTML=S.legs.length?`<div class="card"><h2>Route list</h2>${S.legs.map((l,i)=>`<div class="item"><div class="l"><b>${esc(l.from||'?')} to ${esc(l.to||'?')}</b><small>${l.km} km, ${fh(l.h)} by ${esc(l.mode.toLowerCase())}</small></div><button class="x" aria-label="Delete" onclick="del('legs',${i})">×</button></div>`).join('')}<p><b>Total: ${km} km, ${fh(hr)}</b></p></div>`:'';
+}
+render();
+</script>
+</body>
+</html>
