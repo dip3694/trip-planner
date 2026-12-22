@@ -202,6 +202,47 @@ main{flex:1;min-height:0;overflow:hidden}
 .dftext{font-size:15px;color:var(--ink);white-space:nowrap;pointer-events:none}
 .dftext.ph{color:var(--mut)}
 .dfreal{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none}
+/* bottom tabs: wide active pill, small round icons */
+.bottom{gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:center}
+.bottom .navbtn{flex:0 0 36px;width:36px;height:36px;min-width:0;padding:0;gap:0;border-radius:99px;flex-direction:row;background:var(--surface2);overflow:hidden;white-space:nowrap;font-size:13px;transition:flex-grow .32s cubic-bezier(.22,1,.36,1),flex-basis .32s cubic-bezier(.22,1,.36,1),background .25s,color .25s}
+.bottom .navbtn span{max-width:0;opacity:0;overflow:hidden;transition:max-width .32s,opacity .25s,margin .32s}
+.bottom .navbtn.on{flex:1 1 96px;max-width:200px;background:var(--acc);color:var(--acc-ink)}
+.bottom .navbtn.on span{max-width:110px;opacity:1;margin-left:7px}
+.view.on{animation:none}
+.screen{overflow-x:hidden}
+/* home: full-width New trip at the bottom */
+.fab.wide{left:16px;right:16px;width:auto;height:52px;border-radius:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));grid-auto-flow:column;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:16px}
+#scr-list .wrap{padding-bottom:96px}
+@media (min-width:900px){.fab.wide{left:272px;right:24px}}
+/* budget + split */
+.bud{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);font-size:13px}
+.bud .br{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bud .prog{background:rgba(255,255,255,.25);height:6px;margin:5px 0}
+.bud .prog i{background:#fff}.bud .prog i.over{background:#ffb4ab}
+.hbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.hero .top-row{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--surface2);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.row[data-person]{cursor:pointer;padding-bottom:14px}
+/* phone: overview fits at a glance */
+@media (max-width:899px){
+ #v-sum>.ph,#cardDetails,#cardStatus h3{display:none}
+ #scr-trip .wrap{padding:10px 12px 84px}
+ #v-sum .cols,#v-sum .card+.card{gap:7px;margin-top:7px}
+ #v-sum .cols{margin-top:0}
+ #v-sum .card{padding:9px 12px}
+ #v-sum .card h3{margin-bottom:4px;font-size:11.5px}
+ #v-sum .hero .amt{font-size:25px;margin:0}
+ #v-sum .stack{margin:2px 0 4px;height:6px}
+ #v-sum .legend{grid-template-columns:repeat(3,1fr)}
+ #v-sum .legend .lg{display:grid;grid-template-columns:auto 1fr;gap:0 5px;padding:2px 4px}
+ #v-sum .legend .n{font-size:12px;color:var(--mut)}
+ #v-sum .legend .v{grid-column:1/-1;font-size:14px}
+ #v-sum .legend .p{display:none}
+ #v-sum .tiles{gap:6px}
+ #v-sum .tile{padding:5px 10px}
+ #v-sum .tile .k{font-size:11.5px}#v-sum .tile .v{font-size:14px;margin:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -236,14 +277,15 @@ main{flex:1;min-height:0;overflow:hidden}
               <div class="card" id="cardSplit" style="display:none"><h3>Group split</h3><div id="sp_mini"></div></div>
             </div>
             <div>
-              <div class="card"><h3>Trip details</h3>
+              <div class="card" id="cardDetails"><h3>Trip details</h3>
                 <div class="grid">
                   <label class="fld full">Trip name<input id="s_name" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
                   <label class="fld">Start date<div class="dfield"><span class="dficon"></span><span class="dftext ph">Select date</span><input class="dfreal" type="date" id="s_d1"></div></label>
                   <label class="fld">End date<div class="dfield"><span class="dficon"></span><span class="dftext ph">Select date</span><input class="dfreal" type="date" id="s_d2"></div></label>
+                  <label class="fld full">Budget (₹)<input id="s_budget" type="number" inputmode="decimal" min="0" placeholder="0"></label>
                 </div>
               </div>
-              <div class="card"><h3>Status</h3><div class="tiles" id="tiles"></div></div>
+              <div class="card" id="cardStatus"><h3>Status</h3><div class="tiles" id="tiles"></div></div>
             </div>
           </div>
         </section>
@@ -447,26 +489,32 @@ function buildNav(){
   $('side').querySelector('#sideSet').onclick=openSettings;
   $('side').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
   $('bottom').style.display=atTrip?'flex':'none';
-  $('bottom').innerHTML=atTrip?visibleTabs().map(t=>`<button class="navbtn ${t[0]===curTab?'on':''}" data-go="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join(''):'';
-  $('bottom').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+  const vt=atTrip?visibleTabs():[],sig=vt.map(t=>t[0]).join();
+  if($('bottom').dataset.sig!==sig){
+    $('bottom').dataset.sig=sig;
+    $('bottom').innerHTML=vt.map(t=>`<button class="navbtn" data-go="${t[0]}" aria-label="${t[1]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
+    $('bottom').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+  }
+  $('bottom').querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===curTab));
   updateFab();
 }
 function show(id){
   const idx=TRIP_TABS.findIndex(t=>t[0]===id);if(idx<0)return;
+  const dir=idx-TRIP_TABS.findIndex(t=>t[0]===curTab);
   curTab=id;
   TRIP_TABS.forEach(t=>$('v-'+t[0]).classList.toggle('on',t[0]===id));
   buildNav();
   $('scr-trip').scrollTo(0,0);
+  if(dir&&$('v-'+id).animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('v-'+id).animate([{transform:`translateX(${dir>0?60:-60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 const ADD_MAP={tickets:'tickets',food:'food',shop:'shop',places:'places'};
 function updateFab(){
-  if(screen==='list'){
-    $('fabAdd').style.display='grid';$('fabAdd').innerHTML=ic('plus');$('fabAdd').onclick=()=>openTripForm();
-    return;
-  }
-  const key=ADD_MAP[curTab],show=screen==='trip'&&!!key;
-  $('fabAdd').style.display=show?'grid':'none';
-  if(show){$('fabAdd').innerHTML=ic('plus');$('fabAdd').onclick=()=>openForm(key)}
+  const f=$('fabAdd'),home=screen==='list',key=ADD_MAP[curTab];
+  f.classList.toggle('wide',home);
+  f.style.display=(home||key)?'grid':'none';
+  f.innerHTML=ic('plus')+(home?'<span>New trip</span>':'');
+  f.setAttribute('aria-label',home?'New trip':'Add');
+  f.onclick=home?()=>openTripForm():()=>openForm(key);
 }
 
 function openTrip(id){
@@ -548,6 +596,18 @@ function submitForm(e){e.preventDefault();const{key,i}=formCtx,F=FORMS[key],v={}
   closeOv();commit()}
 $('ov').addEventListener('mousedown',e=>{if(e.target===$('ov'))closeOv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+const NEXT_SEL='input:not([type=checkbox]):not([type=date]):not([type=hidden]),select';
+const fieldsOf=el=>{const box=el.closest('#sheet form,#v-route,#cardDetails');return box?[...box.querySelectorAll(NEXT_SEL)].filter(x=>x.offsetParent&&!x.disabled):[]};
+document.addEventListener('focusin',e=>{if(!e.target.matches('input'))return;const f=fieldsOf(e.target);if(f.length)e.target.enterKeyHint=f.indexOf(e.target)<f.length-1||e.target.dataset.mi!=null?'next':'done'});
+document.addEventListener('keydown',e=>{
+  const el=e.target;if(e.key!=='Enter'||e.isComposing||!el.matches('input,select'))return;
+  const f=fieldsOf(el);if(!f.length)return;e.preventDefault();
+  const n=f[f.indexOf(el)+1];
+  if(n)n.focus();
+  else if(el.dataset.mi!=null&&el.value.trim()){tripFormMembers.push('');renderMemberRows();$('memberList').querySelector('[data-mi="'+(tripFormMembers.length-1)+'"]').focus()}
+  else if(el.form)el.form.requestSubmit();
+  else{el.blur();if(el.closest('#v-route'))calc()}
+});
 
 /* trip list (the "folder" picker) */
 function tripTotal(t){return sum(t.tickets,'cost')+sum(t.food,'amt')+sum(t.shop,'amt')}
@@ -565,11 +625,10 @@ function renderTripList(){
       </div>
       ${tripTools(i,APP.trips.length)}
     </div>`;
-  }).join(''):empty('list','No trips yet',"Tap New trip to start planning your first one.",'newTripBtn2');
+  }).join(''):empty('list','No trips yet',"Tap New trip below to start planning your first one.");
   $('trip_list').querySelectorAll('[data-open]').forEach(el=>{
     el.addEventListener('click',e=>{if(e.target.closest('.tools'))return;openTrip(el.dataset.open)});
   });
-  const nb=$('newTripBtn2');if(nb)nb.onclick=()=>openTripForm();
 }
 function moveTrip(i,d){const a=APP.trips,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderTripList()}
 function delTrip(i){
@@ -592,6 +651,7 @@ function openTripForm(i){
   openOv(`<div class="sh"><h2>${edit?'Edit trip':'New trip'}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
   <form id="frmTrip" class="grid" onsubmit="submitTripForm(event)">
     <label class="fld full">Trip name<input data-k="name" value="${esc(o.name)}" placeholder="e.g. Mumbai trip" autocomplete="off"></label>
+    <label class="fld full">Budget (₹, optional)<input data-k="budget" type="number" inputmode="decimal" min="0" value="${esc(o.budget||'')}" placeholder="Total you plan to spend"></label>
     <label class="fld">Start date${dfHTML('data-k="d1"',o.d1)}</label>
     <label class="fld">End date${dfHTML('data-k="d2"',o.d2)}</label>
     <div class="full"><div class="fld">Trip type</div><div class="seg" id="tripTypeSeg" style="margin-top:6px">${tt}</div></div>
@@ -615,8 +675,8 @@ function submitTripForm(e){
     if(names.length<2){flash('Add at least 2 people for a group trip');return}
     group={members:names};
   }
-  if(tripFormI!=null){Object.assign(APP.trips[tripFormI],{name,d1:v.d1,d2:v.d2,group});save();closeOv();renderTripList();buildNav();flash('Trip updated')}
-  else{const nt={id:genId(),name,d1:v.d1,d2:v.d2,group,tickets:[],food:[],shop:[],places:[],legs:[]};APP.trips.push(nt);save();closeOv();flash('Trip created');openTrip(nt.id)}
+  if(tripFormI!=null){Object.assign(APP.trips[tripFormI],{name,d1:v.d1,d2:v.d2,budget:num(v.budget),group});save();closeOv();syncInputs();syncTop();buildNav();render();renderTripList();flash('Trip updated')}
+  else{const nt={id:genId(),name,d1:v.d1,d2:v.d2,budget:num(v.budget),group,tickets:[],food:[],shop:[],places:[],legs:[]};APP.trips.push(nt);save();closeOv();flash('Trip created');openTrip(nt.id)}
 }
 
 /* settings sheet (global: name, look, backup covers every trip) */
@@ -660,9 +720,10 @@ function editLeg(i){const l=trip().legs[i];editingLeg=i;$('r_from').value=l.from
 $('calcBtn').onclick=calc;
 
 /* trip details inputs on the Overview tab */
-function syncInputs(){if(screen==='trip'&&trip()){$('s_name').value=trip().name;$('s_d1').value=trip().d1;$('s_d2').value=trip().d2;initDfields()}}
+function syncInputs(){if(screen==='trip'&&trip()){$('s_name').value=trip().name;$('s_d1').value=trip().d1;$('s_d2').value=trip().d2;$('s_budget').value=trip().budget||'';initDfields()}}
 $('s_name').oninput=e=>{trip().name=e.target.value;save();syncTop();render()};
 $('s_d1').oninput=e=>{trip().d1=e.target.value;save();syncTop();render()};
+$('s_budget').oninput=e=>{trip().budget=num(e.target.value);save();render()};
 $('s_d2').oninput=e=>{trip().d2=e.target.value;save();syncTop();render()};
 
 /* shared render helpers */
@@ -687,7 +748,12 @@ function renderTripDashboard(){
   const done=t.places.filter(p=>p.done).length,km=sum(t.legs,'km'),hr=sum(t.legs,'h');
   const hello=APP.user?'Hello, '+esc(APP.user)+'. ':'';
   $('sumLine').innerHTML=hello+dayLine();
-  $('hero').innerHTML=`<div class="lbl">Total trip cost</div><div class="amt">${inr(G)}</div><div class="meta">${esc(t.name||'Untitled trip')} \u00B7 ${dayLine()}</div>`;
+  const bud=+t.budget||0,left=bud-G;
+  let days=0;
+  if(t.d2){const s=t.d1&&t.d1>today?t.d1:today;days=Math.round((new Date(t.d2)-new Date(s))/864e5)+1}
+  $('hero').innerHTML=`<div class="top-row"><span class="lbl">Total spent</span><button class="hbtn" id="heroEdit">${bud?'Edit trip':'Set budget'}</button></div><div class="amt">${inr(G)}</div><div class="meta">${dayLine()}</div>`
+    +(bud?`<div class="bud"><div class="br"><span>Budget ${inr(bud)}</span><b>${left>=0?'Balance '+inr(left):'Over by '+inr(-left)}</b></div><div class="prog"><i class="${left<0?'over':''}" style="width:${Math.min(100,G/bud*100)}%"></i></div>${left>0&&days>0?`<div>You can spend ${inr(Math.floor(left/days))} per day (${days} ${days===1?'day':'days'})</div>`:''}</div>`:'');
+  $('heroEdit').onclick=()=>openTripForm(APP.trips.findIndex(x=>x.id===APP.activeTripId));
   const parts=[['Tickets',tT,'tickets','var(--c1)'],['Food',fT,'food','var(--c2)'],['Shopping',hT,'shop','var(--c3)']];
   $('brk').innerHTML=(G?`<div class="stack">${parts.map(p=>`<i style="width:${p[1]/G*100}%;background:${p[3]}"></i>`).join('')}</div>`:'<div class="stack"></div>')+
     `<div class="legend">${parts.map(p=>`<button class="lg" data-go2="${p[2]}"><span class="dot" style="background:${p[3]}"></span><span class="n">${p[0]}</span><span class="v">${inr(p[1])}</span><span class="p">${G?Math.round(p[1]/G*100):0}%</span></button>`).join('')}</div>`;
@@ -714,10 +780,9 @@ function renderTripDashboard(){
   if(t.group){
     $('cardSplit').style.display='block';
     const{bal,settle}=computeSplit(t);
-    $('sp_mini').innerHTML=bal.map(b=>`<div class="lg" style="cursor:default"><span class="n">${esc(b.name)}</span><span class="v" style="color:${b.net>=0?'var(--ok)':'var(--danger)'}">${b.net>=0?'gets '+inr(b.net):'owes '+inr(-b.net)}</span></div>`).join('')
-      +(settle.length?`<div class="sm" style="color:var(--mut);margin-top:4px">${settle.map(s=>esc(s.from)+' \u2192 '+esc(s.to)+': '+inr(s.amt)).join(', ')}</div>`:'<div class="note">Everyone is settled up.</div>')
-      +`<button class="btn sec block" style="margin-top:10px" id="goSplitBtn">${ic('users')}<span>View full split</span></button>`;
-    $('goSplitBtn').onclick=()=>show('split');
+    $('sp_mini').innerHTML=`<div class="chips">${bal.map((b,i)=>`<button class="chip" data-person="${i}">${esc(b.name)} <span style="color:${b.net>=0?'var(--ok)':'var(--danger)'}">${b.net>=0?'+':'\u2212'}${inr(Math.abs(b.net))}</span></button>`).join('')}</div>`
+      +`<div class="note" style="margin-top:5px">${settle.length?settle.map(s=>esc(s.from)+' \u2192 '+esc(s.to)+' '+inr(s.amt)).join(' \u00B7 '):'Everyone is settled up.'}</div>`;
+    $('sp_mini').querySelectorAll('[data-person]').forEach(el=>el.onclick=()=>openPerson(+el.dataset.person));
   }else{
     $('cardSplit').style.display='none';
   }
@@ -743,11 +808,25 @@ function computeSplit(t){
   }
   return{total,share,bal,settle};
 }
+function openPerson(i){
+  const t=trip(),{bal,settle,share}=computeSplit(t),p=bal[i],m=t.group.members;
+  const mine=x=>(m.includes(x.paidBy)?x.paidBy:m[0])===p.name;
+  const items=[
+    ...t.tickets.filter(mine).map(x=>[(x.from||'?')+' \u2192 '+(x.to||'?'),'Ticket \u00B7 '+fd(x.df),+x.cost||0]),
+    ...t.food.filter(mine).map(x=>[x.note||x.type,x.type+' \u00B7 '+fd(x.d),+x.amt||0]),
+    ...t.shop.filter(mine).map(x=>[x.item||'Item','Shopping \u00B7 '+fd(x.d),+x.amt||0])].filter(x=>x[2]>0);
+  const due=settle.filter(s=>s.from===p.name||s.to===p.name);
+  openOv(`<div class="sh"><h2>${esc(p.name)}</h2><button class="tb" onclick="closeOv()" aria-label="Close">${ic('x')}</button></div>
+  <div class="sumbar">${pill('Paid',inr(p.paid))}${pill('Share',inr(share))}${pill(p.net>=0?'Gets back':'Owes',inr(Math.abs(p.net)))}</div>
+  ${due.map(s=>`<div class="note" style="margin-bottom:6px"><b>${esc(s.from)}</b> pays <b>${esc(s.to)}</b> ${inr(s.amt)}</div>`).join('')}
+  <div class="list">${items.length?items.map(x=>`<div class="row" style="padding:9px 12px"><div class="main"><div class="info"><div class="ttl">${esc(x[0])}</div><div class="det">${esc(x[1])}</div></div><div class="amt">${inr(x[2])}</div></div></div>`).join(''):'<div class="note">Has not paid for anything yet.</div>'}</div>`);
+}
 function renderSplit(t){
   const{total,share,bal,settle}=computeSplit(t);
   $('sp_total').innerHTML=`<div class="big" style="font-size:26px;font-weight:700">${inr(total)}</div><div class="sm" style="color:var(--mut);margin-top:4px">Split ${bal.length} ways \u00B7 ${inr(share)} per person</div>`;
-  $('sp_people').innerHTML=bal.map(b=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(b.name)}</div><div class="det">Paid ${inr(b.paid)}</div></div><div class="amt" style="color:${b.net>=0?'var(--ok)':'var(--danger)'}">${b.net>=0?'gets back '+inr(b.net):'owes '+inr(-b.net)}</div></div></div>`).join('');
+  $('sp_people').innerHTML=bal.map((b,i)=>`<div class="row" data-person="${i}" role="button" tabindex="0"><div class="main"><div class="info"><div class="ttl">${esc(b.name)}</div><div class="det">Paid ${inr(b.paid)} \u00B7 tap for details</div></div><div class="amt" style="color:${b.net>=0?'var(--ok)':'var(--danger)'}">${b.net>=0?'gets back '+inr(b.net):'owes '+inr(-b.net)}</div></div></div>`).join('');
   $('sp_settle').innerHTML=settle.length?settle.map(s=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(s.from)} \u2192 ${esc(s.to)}</div><div class="det">Settles up this amount</div></div><div class="amt">${inr(s.amt)}</div></div></div>`).join(''):'<div class="note">Everyone is already settled up.</div>';
+  $('sp_people').querySelectorAll('[data-person]').forEach(el=>el.onclick=()=>openPerson(+el.dataset.person));
 }
 
 function render(){if(screen==='list')renderTripList();else renderTripDashboard()}
