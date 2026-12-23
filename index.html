@@ -296,6 +296,47 @@ main{flex:1;min-height:0;overflow:hidden}
 .tk.place .ring{width:28px;height:28px;margin-left:14px;padding:0;background:transparent;color:inherit;cursor:pointer}.tk.place .ring svg{width:15px;height:15px}
 .tk.place .ring.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .tk.place .stamp,.tk.leg .stamp{right:14px}
+/* route: compact */
+.rform{gap:8px}
+.rform>.fld:not(.full){grid-column:auto}
+#v-route .swaprow .grid{gap:38px}
+#v-route .swapbtn{top:39px}
+#v-route .fld input,#v-route .fld select{min-height:40px;padding:7px 10px;margin-top:3px}
+#calcBtn{margin-top:10px}
+.rsum{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.res .rsum .big{font-size:28px}
+.rtime{text-align:right;line-height:1.35}.rtime b{display:block}.rtime span{color:var(--mut);font-size:12.5px}
+.racts{display:flex;gap:8px;margin-top:10px}.racts .btn{flex:1;padding:8px 10px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 2px 6px}
+.rhead span{color:var(--mut);font-size:13px}
+#r_list .tk .body{padding:8px 12px}#r_list .tk .tkr{margin:0;font-size:15px}#r_list .tk .stub{width:82px;padding:6px}
+#r_list .list{gap:7px}
+.rform{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){
+ #v-route>.ph{display:none}
+ #v-route .card{padding:10px 12px}
+ #v-route .cols{gap:8px}
+}
+@media (max-width:360px){#v-route .swaprow .grid{gap:30px}#v-route .swapbtn{width:26px;height:26px}#v-route .swaprow input{padding-left:6px;padding-right:2px}}
+/* redesign */
+#cardDetails{display:none}
+.sub{margin-bottom:10px}
+.ph h2{display:none}.ph{margin-bottom:8px}.ph p{font-size:12px}
+#v-sum>.ph{display:flex}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.quick button{display:grid;justify-items:center;gap:4px;padding:10px 2px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12px;font-weight:600;cursor:pointer}
+.quick svg{color:var(--acc-text)}
+#cardNext{margin-top:8px;padding:2px 14px}
+.nrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:9px 0;text-align:left;cursor:pointer}
+.nrow+.nrow{border-top:1px solid var(--line)}
+.nrow span{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}
+.nrow small{color:var(--mut);font-size:12px}
+#shareBtn{margin-top:8px}
+.bottom{gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));overflow:visible;justify-content:space-around}
+.bottom .navbtn,.bottom .navbtn.on{flex:1;width:auto;height:50px;border-radius:14px}
+.bottom .navbtn span,.bottom .navbtn.on span{max-width:none;opacity:1;font-size:11px}
+.sumbar{gap:6px;margin-bottom:10px}.pill{min-width:88px;padding:5px 10px}
+@media (max-width:899px){#v-sum>.ph{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -320,11 +361,15 @@ main{flex:1;min-height:0;overflow:hidden}
 
         <div class="screen" id="scr-trip"><div class="wrap">
 
+        <div class="seg sub" id="subSeg"></div>
+
         <section class="view on" id="v-sum">
           <div class="ph"><div><h2>Overview</h2><p id="sumLine">Your trip at a glance</p></div></div>
           <div class="cols two">
             <div>
               <div class="card hero" id="hero"></div>
+              <div class="quick" id="quick"></div>
+              <div class="card" id="cardNext" style="display:none"></div>
               <div class="card"><h3>Spending breakdown</h3><div id="brk"></div></div>
               <div class="card" id="cardPlaces"><h3>Places to go</h3><div id="pl_mini"></div></div>
               <div class="card" id="cardSplit" style="display:none"><h3>Group split</h3><div id="sp_mini"></div></div>
@@ -338,7 +383,8 @@ main{flex:1;min-height:0;overflow:hidden}
                   <label class="fld full">Budget (₹)<input id="s_budget" type="number" inputmode="decimal" min="0" placeholder="0"></label>
                 </div>
               </div>
-              <div class="card" id="cardStatus"><h3>Status</h3><div class="tiles" id="tiles"></div></div>
+              <div class="card" id="cardRecent"><h3>Recent spending</h3><div id="recent"></div></div>
+              <button type="button" class="btn sec block" id="shareBtn">Share trip summary</button>
             </div>
           </div>
         </section>
@@ -367,11 +413,17 @@ main{flex:1;min-height:0;overflow:hidden}
           <div class="list" id="p_list"></div>
         </section>
 
+        <section class="view" id="v-pack">
+          <div class="ph"><div><h2>Packing</h2><p>Tap the circle = packed · swipe left = delete</p></div></div>
+          <div class="card" style="margin-bottom:10px"><b id="k_prog"></b><div class="prog"><i id="k_bar" style="width:0"></i></div></div>
+          <div class="list" id="k_list"></div>
+        </section>
+
         <section class="view" id="v-route">
           <div class="ph"><div><h2>Route</h2><p>Estimate distance and travel time</p></div></div>
           <div class="cols eq">
             <div class="card">
-              <div class="grid">
+              <div class="grid rform">
                 <div class="full swaprow">
                   <div class="grid">
                     <label class="fld">From<input id="r_from" list="cities" placeholder="City" autocomplete="off"></label>
@@ -380,14 +432,14 @@ main{flex:1;min-height:0;overflow:hidden}
                   <button type="button" class="tb swapbtn" id="swapBtn" aria-label="Swap from and to"></button>
                 </div>
                 <label class="fld">Travel mode<select id="r_mode"></select></label>
-                <label class="fld">Speed (km/h)<input type="number" inputmode="decimal" id="r_sp"></label>
-                <label class="fld full">Distance in km (optional, overrides estimate)<input type="number" inputmode="decimal" id="r_km" placeholder="Leave empty to estimate"></label>
+                <label class="fld">Km/h<input type="number" inputmode="decimal" id="r_sp"></label>
+                <label class="fld">Distance km<input type="number" inputmode="decimal" id="r_km" placeholder="Auto"></label>
               </div>
-              <button class="btn block" style="margin-top:14px" id="calcBtn">Calculate</button>
+              <button class="btn block" id="calcBtn">Calculate</button>
             </div>
             <div class="card res" id="r_res"><h3>Result</h3><p class="note">Pick two cities from the list, or type a distance, then press Calculate.</p></div>
           </div>
-          <div id="r_list" style="margin-top:18px"></div>
+          <div id="r_list"></div>
         </section>
 
         <section class="view" id="v-split">
@@ -441,6 +493,7 @@ function loadApp(){
     }
   }catch(e){}
   if(!Array.isArray(next.trips))next.trips=[];
+  next.trips.forEach(t=>{t.pack=t.pack||[]});
   if(next.activeTripId&&!next.trips.some(t=>t.id===next.activeTripId))next.activeTripId=null;
   APP=next;
 }
@@ -535,7 +588,7 @@ function doRefresh(){
   flash('Refreshed');
 }
 
-const TRIP_TABS=[['sum','Overview','home'],['tickets','Tickets','ticket'],['food','Food','food'],['shop','Shopping','bag'],['places','Places','pin'],['route','Route','route'],['split','Split','users']];
+const TRIP_TABS=[['sum','Overview','home'],['tickets','Tickets','ticket'],['food','Food','food'],['shop','Shopping','bag'],['places','Places','pin'],['pack','Packing','bag'],['route','Route','route'],['split','Split','users']];
 function visibleTabs(){const t=trip();return(t&&t.group)?TRIP_TABS:TRIP_TABS.filter(x=>x[0]!=='split')}
 function buildNav(){
   const atTrip=screen==='trip';
@@ -546,27 +599,12 @@ function buildNav(){
   $('side').querySelector('#sideSet').onclick=openSettings;
   $('side').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
   $('bottom').style.display=atTrip?'flex':'none';
-  const vt=atTrip?visibleTabs():[],sig=vt.map(t=>t[0]).join();
-  if($('bottom').dataset.sig!==sig){
-    $('bottom').dataset.sig=sig;
-    $('bottom').innerHTML=vt.map(t=>`<button class="navbtn" data-go="${t[0]}" aria-label="${t[1]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
-    $('bottom').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
-  }
-  $('bottom').querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===curTab));
-  padBottom();
-  requestAnimationFrame(centerActiveTab);
+  const vg=atTrip?GROUPS.filter(g=>g[0]!=='split'||(trip()&&trip().group)):[];
+  $('bottom').innerHTML=vg.map(g=>`<button class="navbtn ${g[3].includes(curTab)?'on':''}" data-grp="${g[0]}">${ic(g[2])}<span>${g[1]}</span></button>`).join('');
+  $('bottom').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>show(lastSub[b.dataset.grp]||b.dataset.grp));
+  renderSub();
   updateFab();
 }
-function padBottom(){
-  const el=$('bottom');if(!el||!el.children.length)return;
-  const half=Math.max(16,el.clientWidth/2-32);
-  el.style.paddingLeft=el.style.paddingRight=half+'px';
-}
-function centerActiveTab(){
-  const el=$('bottom'),btn=el&&el.querySelector('.navbtn.on');if(!btn)return;
-  el.scrollTo({left:btn.offsetLeft+btn.offsetWidth/2-el.clientWidth/2,behavior:'smooth'});
-}
-window.addEventListener('resize',()=>{padBottom();centerActiveTab()});
 function show(id){
   const idx=TRIP_TABS.findIndex(t=>t[0]===id);if(idx<0)return;
   const dir=idx-TRIP_TABS.findIndex(t=>t[0]===curTab);
@@ -576,7 +614,14 @@ function show(id){
   $('scr-trip').scrollTo(0,0);
   if(dir&&$('v-'+id).animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('v-'+id).animate([{transform:`translateX(${dir>0?60:-60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
 }
-const ADD_MAP={tickets:'tickets',food:'food',shop:'shop',places:'places'};
+const ADD_MAP={tickets:'tickets',food:'food',shop:'shop',places:'places',pack:'pack'};
+const GROUPS=[['sum','Home','home',['sum']],['tickets','Spend','ticket',['tickets','food','shop']],['places','Lists','list',['places','pack']],['route','Route','route',['route']],['split','Split','users',['split']]];
+const lastSub={};
+function renderSub(){
+  const g=GROUPS.find(g=>g[3].includes(curTab)),el=$('subSeg');
+  el.style.display=screen==='trip'&&g[3].length>1?'flex':'none';
+  if(g[3].length>1){lastSub[g[0]]=curTab;el.innerHTML=g[3].map(id=>`<button type="button" class="${id===curTab?'on':''}" data-sub="${id}">${TRIP_TABS.find(t=>t[0]===id)[1]}</button>`).join('');el.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>show(b.dataset.sub))}
+}
 function updateFab(){
   const f=$('fabAdd'),home=screen==='list',key=ADD_MAP[curTab];
   f.classList.toggle('wide',home);
@@ -647,6 +692,10 @@ const FORMS={
  places:{name:'place',def:()=>({name:'',done:false}),
   html:o=>fld('name','Place name','text',o.name,{full:1,ph:'e.g. Gateway of India'}),
   pick:(v,old)=>({name:v.name.trim(),done:old?!!old.done:false}),ok:o=>o.name?'':'Enter a place name'}
+,
+ pack:{name:'packing item',def:()=>({name:'',done:false}),
+  html:o=>fld('name','Item','text',o.name,{full:1,ph:'e.g. Charger'}),
+  pick:(v,old)=>({name:v.name.trim(),done:old?!!old.done:false}),ok:o=>o.name?'':'Enter an item'}
 };
 let formCtx=null,multiPay=false,multiAmts={};
 function openOv(html){$('sheet').innerHTML=html;initDfields();$('ov').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('input:not([type=checkbox]):not([type=date]),select');if(f&&matchMedia('(hover:hover)').matches)f.focus()},50)}
@@ -779,7 +828,7 @@ function submitTripForm(e){
     group={members:names};
   }
   if(tripFormI!=null){Object.assign(APP.trips[tripFormI],{name,d1:v.d1,d2:v.d2,budget:num(v.budget),group});save();closeOv();syncInputs();syncTop();buildNav();render();renderTripList();flash('Trip updated')}
-  else{const nt={id:genId(),name,d1:v.d1,d2:v.d2,budget:num(v.budget),group,tickets:[],food:[],shop:[],places:[],legs:[]};APP.trips.push(nt);save();closeOv();flash('Trip created');openTrip(nt.id)}
+  else{const nt={id:genId(),name,d1:v.d1,d2:v.d2,budget:num(v.budget),group,tickets:[],food:[],shop:[],places:[],legs:[],pack:[]};APP.trips.push(nt);save();closeOv();flash('Trip created');openTrip(nt.id)}
 }
 
 /* settings sheet (global: name, look, backup covers every trip) */
@@ -801,7 +850,7 @@ function openSettings(){
   $('swRow').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;APP.accent=b.dataset.ac;save();applyLook();[...$('swRow').children].forEach(x=>{const s=x===b;x.classList.toggle('sel',s);x.innerHTML=s?ic('check'):''})};
   $('bkExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(APP,null,1)],{type:'application/json'}));a.download='trip-planner-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
   $('bkImp').onclick=()=>$('bkFile').click();
-  $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.trips))throw 0;APP=Object.assign(blankApp(),d);if(APP.activeTripId&&!APP.trips.some(t=>t.id===APP.activeTripId))APP.activeTripId=null;screen=APP.activeTripId?'trip':'list';save();applyLook();syncInputs();syncTop();buildNav();closeOv();render();flash('Data imported')}catch(x){flash('That file could not be imported')}};r.readAsText(f)};
+  $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.trips))throw 0;APP=Object.assign(blankApp(),d);APP.trips.forEach(t=>{t.pack=t.pack||[]});if(APP.activeTripId&&!APP.trips.some(t=>t.id===APP.activeTripId))APP.activeTripId=null;screen=APP.activeTripId?'trip':'list';save();applyLook();syncInputs();syncTop();buildNav();closeOv();render();flash('Data imported')}catch(x){flash('That file could not be imported')}};r.readAsText(f)};
   $('rstBtn').onclick=()=>{if(!confirm('Erase ALL trips and their data? This cannot be undone.'))return;APP.trips=[];APP.activeTripId=null;save();closeOv();goList();flash('All trips erased')};
 }
 
@@ -815,8 +864,8 @@ function calc(){
     km=Math.round(hav(a,b)*(m==='Flight'?1:1.25));est=true}
   const sp=num($('r_sp').value)||SPEED[m],h=km/sp;
   curLeg={from:f,to:t,km,mode:m,h};
-  $('r_res').innerHTML=`<h3>Result</h3><div class="big">${km} km</div><div style="margin-top:6px;font-weight:600">${fh(h)} <span style="font-weight:400;color:var(--mut)">by ${esc(m.toLowerCase())} at ${sp} km/h</span></div>${est?'<div class="sm">Estimated road distance (straight line plus 25%).</div>':''}
-  <div style="display:grid;gap:8px;margin-top:14px"><button class="btn" id="addLegBtn">${editingLeg!=null?'Save changes':'Add to route list'}</button>${f&&t?`<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Exact route in Google Maps</a>`:''}</div>`;
+  $('r_res').innerHTML=`<div class="rsum"><div class="big">${km} km</div><div class="rtime"><b>${fh(h)}</b><span>${esc(m)} \u00B7 ${sp} km/h${est?' \u00B7 estimated':''}</span></div></div>
+  <div class="racts"><button class="btn" id="addLegBtn">${editingLeg!=null?'Save changes':'Add to list'}</button>${f&&t?`<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(f)}&destination=${encodeURIComponent(t)}">Google Maps</a>`:''}</div>`;
   $('addLegBtn').onclick=addLeg}
 function addLeg(){if(!curLeg)return;if(editingLeg!=null){trip().legs[editingLeg]=curLeg;editingLeg=null;flash('Route updated')}else{trip().legs.push(curLeg);flash('Added to route list')}commit()}
 function editLeg(i){const l=trip().legs[i];editingLeg=i;$('r_from').value=l.from;$('r_to').value=l.to;$('r_mode').value=l.mode;$('r_sp').value=Math.round(l.km/l.h)||SPEED[l.mode];$('r_km').value=l.km;calc();show('route')}
@@ -850,6 +899,7 @@ const SW={
  food:{o:i=>openForm('food',i),r:foodAgain,l:()=>'Again',ic:'plus',c:'again'},
  shop:{o:i=>openForm('shop',i),r:togglePacked,l:x=>x.packed?'Unpack':'Packed',ic:'bag',c:'pack'},
  places:{o:i=>openForm('places',i),r:togglePlace,l:x=>x.done?'Undo':'Visited',ic:'pin',c:''},
+ pack:{o:i=>openForm('pack',i),r:togglePack,l:x=>x.done?'Undo':'Packed',ic:'check',c:''},
  legs:{o:i=>editLeg(i)}};
 const swipeCard=(k,i,x,card)=>{const c=SW[k];return`<div class="tkw">${c.r?`<div class="tkpaid ${c.c}">${ic(c.ic)}<span>${c.l(x)}</span></div>`:''}<button class="tkdel" onclick="delSwipe('${k}',${i},this.parentNode)" aria-label="Delete">${ic('trash')}<span>Delete</span></button>${card}</div>`};
 const tkTicket=(x,i)=>swipeCard('tickets',i,x,`<div class="tk ticket" data-k="tickets" data-i="${i}"><div class="body"><div class="tkm"><span class="mode">${esc(x.mode)}</span>${x.no?`<span>#${esc(x.no)}</span>`:''}</div><div class="tkr"><b>${esc(x.from||'?')}</b><i>\u2192</i><b>${esc(x.to||'?')}</b></div><div class="det">${fd(x.df)}${x.dt?' \u21C4 '+fd(x.dt):''}</div>${x.retCost?`<div class="det">Going ${inr(x.goCost)} + Return ${inr(x.retCost)}</div>`:''}${(x.paidBy||x.payers)?`<div class="det">${paidByLine(x)}</div>`:''}</div>${x.paid?`<span class="stamp ${popKey==='tickets:'+i?'pop':''}">PAID</span>`:''}<div class="stub"><div class="amt">${inr(x.cost)}</div><button class="badge ${x.paid?'ok':'warn'}" onclick="event.stopPropagation();togglePaid(${i})" aria-label="Toggle paid status">${x.paid?'Paid':'To pay'}</button></div></div>`);
@@ -923,9 +973,6 @@ function renderTripDashboard(){
   $('brk').innerHTML=(G?`<div class="stack">${parts.map(p=>`<i style="width:${p[1]/G*100}%;background:${p[3]}"></i>`).join('')}</div>`:'<div class="stack"></div>')+
     `<div class="legend">${parts.map(p=>`<button class="lg" data-go2="${p[2]}"><span class="dot" style="background:${p[3]}"></span><span class="n">${p[0]}</span><span class="v">${inr(p[1])}</span><span class="p">${G?Math.round(p[1]/G*100):0}%</span></button>`).join('')}</div>`;
   $('brk').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
-  const tl=(k,v,go)=>`<button class="tile" data-go2="${go}"><div class="k">${k}</div><div class="v">${v}</div></button>`;
-  $('tiles').innerHTML=tl('Tickets paid',inr(paid),'tickets')+tl('Tickets to pay',inr(tT-paid),'tickets')+tl('Places visited',done+' of '+t.places.length,'places')+tl('Route total',km+' km, '+fh(hr),'route');
-  $('tiles').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
   const pp=t.places.map((p,i)=>[p,i]),todo=pp.filter(x=>!x[0].done),vis=pp.filter(x=>x[0].done);
   const chip=(x,on)=>`<button class="pchip ${on?'on':''} ${x[1]===lastPlace?'fresh':''}" data-pv="${x[1]}"><span class="ring">${on?ic('check'):''}</span>${esc(x[0].name)}</button>`;
   $('pl_mini').innerHTML=t.places.length?(todo.length?`<div class="lab">Still to visit · ${todo.length}</div><div class="pl">${todo.map(x=>chip(x,0)).join('')}</div>`:'<div class="note">All places visited. Great trip!</div>')+(vis.length?`<div class="lab">Visited · ${vis.length}</div><div class="pl">${vis.map(x=>chip(x,1)).join('')}</div>`:''):`<button class="pchip" data-go2="places"><span class="ring">${ic('plus')}</span>Add places to visit</button>`;
@@ -945,8 +992,9 @@ function renderTripDashboard(){
   $('p_prog').textContent=t.places.length?`${done} of ${t.places.length} visited`:'No places added yet';$('p_pct').textContent=t.places.length?pc+'%':'';$('p_bar').style.width=pc+'%';
   $('p_list').innerHTML=t.places.length?t.places.map(tkPlace).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
 
-  $('r_list').innerHTML=t.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)} · tap to edit · swipe left = delete</p></div></div><div class="list">${t.legs.map(tkLeg).join('')}</div>`:'';
+  $('r_list').innerHTML=t.legs.length?`<div class="rhead"><b>Route list</b><span>${km} km · ${fh(hr)}</span></div><div class="list">${t.legs.map(tkLeg).join('')}</div>`:'';
 
+  renderHome(t);
   if(t.group){
     $('cardSplit').style.display='block';
     const{bal,settle}=computeSplit(t);
@@ -958,6 +1006,47 @@ function renderTripDashboard(){
   }
   if(t.group)renderSplit(t);
   initSwipes();
+}
+
+/* home + packing */
+const BASICS=['ID card','Tickets','Phone charger','Power bank','Cash','Clothes','Toiletries','Medicines'];
+function togglePack(i){const x=trip().pack[i];x.done=!x.done;vib(10);commit()}
+function addBasics(){const p=trip().pack,have=p.map(x=>x.name.toLowerCase());BASICS.forEach(n=>{if(!have.includes(n.toLowerCase()))p.push({name:n,done:false})});commit()}
+function renderHome(t){
+  const q=[['food','Food','food'],['tickets','Ticket','ticket'],['shop','Shopping','bag'],['places','Place','pin']];
+  $('quick').innerHTML=q.map(x=>`<button type="button" data-add="${x[0]}">${ic(x[2])}<span>+ ${x[1]}</span></button>`).join('');
+  $('quick').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openForm(b.dataset.add));
+
+  const next=t.tickets.map((x,i)=>{const d=[x.df,x.dt].filter(d=>d&&d>=today).sort()[0];return d?{x,i,d,back:d!==x.df}:null}).filter(Boolean).sort((a,b)=>a.d.localeCompare(b.d))[0];
+  const due=t.tickets.filter(x=>!x.paid&&+x.cost>0),left=t.pack.filter(x=>!x.done).length;
+  let h='';
+  if(next){const x=next.x,n=Math.round((new Date(next.d)-new Date(today))/864e5);
+    h+=`<button class="nrow" id="nx"><span><small>Next journey · ${n===0?'today':n===1?'tomorrow':'in '+n+' days'}</small><b>${esc((next.back?x.to:x.from)||'?')} → ${esc((next.back?x.from:x.to)||'?')}</b><small>${esc(x.mode)} · ${fd(next.d)}${x.no?' · #'+esc(x.no):''}</small></span>${ic('chevron')}</button>`}
+  if(due.length)h+=`<button class="nrow" data-nav="tickets"><span><b>${inr(sum(due,'cost'))} still to pay</b><small>${due.length} ticket${due.length>1?'s':''}</small></span>${ic('chevron')}</button>`;
+  h+=`<button class="nrow" data-nav="pack"><span><b>${t.pack.length?(left?left+' item'+(left>1?'s':'')+' left to pack':'All packed'):'Start a packing list'}</b></span>${ic('chevron')}</button>`;
+  const c=$('cardNext');c.style.display='block';c.innerHTML=h;
+  if(next)$('nx').onclick=()=>openForm('tickets',next.i);
+  c.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>show(b.dataset.nav));
+
+  const all=[...t.tickets.map((x,i)=>['tickets',i,x.df,(x.from||'?')+' → '+(x.to||'?'),x.cost,'ticket']),...t.food.map((x,i)=>['food',i,x.d,x.note||x.type,x.amt,'food']),...t.shop.map((x,i)=>['shop',i,x.d,x.item||'Item',x.amt,'bag'])].sort((a,b)=>String(b[2]).localeCompare(String(a[2]))).slice(0,4);
+  $('recent').innerHTML=all.length?all.map(r=>`<button class="nrow" data-e="${r[0]}:${r[1]}">${ic(r[5])}<span><b>${esc(r[3])}</b><small>${fd(r[2])}</small></span><b>${inr(+r[4]||0)}</b></button>`).join(''):'<div class="note">Nothing yet. Use the buttons above to add your first expense.</div>';
+  $('recent').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.e.split(':');openForm(k,+i)});
+  $('shareBtn').onclick=shareTrip;
+
+  const done=t.pack.length-left;
+  $('k_prog').textContent=t.pack.length?done+' of '+t.pack.length+' packed':'Nothing on the list yet';
+  $('k_bar').style.width=(t.pack.length?done/t.pack.length*100:0)+'%';
+  $('k_list').innerHTML=t.pack.map((p,i)=>swipeCard('pack',i,p,`<div class="tk place" data-k="pack" data-i="${i}"><button class="ring ${p.done?'on':''}" onclick="event.stopPropagation();togglePack(${i})" aria-label="Mark ${esc(p.name)} packed">${p.done?ic('check'):''}</button><div class="body"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div></div>`)).join('')+`<button type="button" class="btn sec block" onclick="addBasics()">Add travel basics</button>`;
+}
+function shareTrip(){
+  const t=trip(),a=sum(t.tickets,'cost'),b=sum(t.food,'amt'),c=sum(t.shop,'amt');
+  const L=[t.name+(t.d1?' ('+fd(t.d1)+(t.d2?' to '+fd(t.d2):'')+')':''),'Tickets: '+inr(a),'Food: '+inr(b),'Shopping: '+inr(c),'Total: '+inr(a+b+c)];
+  if(t.budget)L.push('Budget: '+inr(t.budget));
+  if(t.places.length)L.push('Places: '+t.places.map(p=>p.name+(p.done?' ✓':'')).join(', '));
+  if(t.group){const{settle}=computeSplit(t);L.push('Settle up: '+(settle.length?settle.map(x=>x.from+' pays '+x.to+' '+inr(x.amt)).join('; '):'all settled'))}
+  const text=L.join('\n');
+  const copy=()=>{const p=navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject();p.then(()=>flash('Summary copied'),()=>flash('Could not share on this browser'))};
+  if(navigator.share)navigator.share({text}).catch(e=>{if(e.name!=='AbortError')copy()});else copy();
 }
 
 /* group expense splitting */
