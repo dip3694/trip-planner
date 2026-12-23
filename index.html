@@ -250,6 +250,52 @@ main{flex:1;min-height:0;overflow:hidden}
 .swapbtn{position:absolute;left:50%;top:43px;transform:translate(-50%,-50%);width:30px;height:30px;border:1px solid var(--line);background:var(--surface2);box-shadow:var(--shadow);z-index:2}
 .swapbtn svg{width:16px;height:16px}
 .swapbtn:active{transform:translate(-50%,-50%) scale(.9)}
+/* ticket cards */
+.tkw{position:relative;border-radius:14px;overflow:hidden}
+.tkw.gone{transition:height .26s,opacity .26s,margin .26s;height:0!important;opacity:0;margin:0}
+.tkdel,.tkpaid{position:absolute;top:0;bottom:0;width:92px;border:0;color:#fff;display:grid;place-content:center;justify-items:center;gap:2px;font-weight:700;font-size:12px}
+.tkdel,.tkpaid{visibility:hidden}.tkw:has(.tk.drag) .tkdel,.tkw:has(.tk.drag) .tkpaid,.tkw:has(.tk.open) .tkdel{visibility:visible}
+.tkdel{right:0;background:var(--danger);cursor:pointer}.tkpaid{left:0;background:var(--ok)}
+.tkdel svg,.tkpaid svg{width:20px;height:20px}
+.tk{position:relative;display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;touch-action:pan-y;transition:transform .28s cubic-bezier(.22,1,.36,1);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tk.drag{transition:none}
+.tk .body{flex:1;min-width:0;padding:11px 14px}
+.tk .tkm{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:12px;font-weight:600}
+.tk .tkr{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:18px;overflow-wrap:anywhere}
+.tk .tkr i{font-style:normal;color:var(--acc-text)}
+.tk .det{color:var(--mut);font-size:12.5px;margin-top:1px}
+.tk .stub{flex:none;width:96px;padding:10px;border-left:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;position:relative}
+.tk .stub::before,.tk .stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tk .stub::before{top:-9px}.tk .stub::after{bottom:-9px}
+.tk .stub .amt{font-weight:800;font-size:16px}
+.stamp{position:absolute;right:104px;top:50%;border:2px solid var(--ok);color:var(--ok);font-weight:800;letter-spacing:2px;padding:0 7px;border-radius:6px;font-size:13px;opacity:.5;pointer-events:none;transform:translateY(-50%) rotate(-14deg)}
+.stamp.pop{animation:stamp .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stamp{from{transform:translateY(-50%) rotate(-14deg) scale(2.6);opacity:0}to{transform:translateY(-50%) rotate(-14deg) scale(1);opacity:.5}}
+/* places chips, confetti, big balance */
+.pl{display:flex;flex-wrap:wrap;gap:6px}.lab{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:6px 0 4px}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--surface2);color:var(--ink);border-radius:99px;padding:5px 11px 5px 6px;font-size:13px;font-weight:600;cursor:pointer}
+.ring{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;flex:none}.ring svg{width:11px;height:11px}
+.pchip.on{color:var(--mut);text-decoration:line-through}.pchip.on .ring{background:var(--ok);border-color:var(--ok);color:#fff}
+.pchip.fresh .ring{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.cf{position:fixed;width:7px;height:7px;border-radius:2px;z-index:90;pointer-events:none;animation:cf .65s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(240deg) scale(.4);opacity:0}}
+#v-sum .hero .amt{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin:0;cursor:pointer}
+.hbtn{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%}.hbtn svg{width:16px;height:16px}
+/* themed swipe cards */
+.tkpaid.again{background:var(--c2)}.tkpaid.pack{background:var(--c3)}
+.tk:not(.ticket) .stub::before,.tk:not(.ticket) .stub::after{display:none}
+.tk .ttl{font-weight:600;font-size:16px;overflow-wrap:anywhere}.tk .ttl.done{text-decoration:line-through;color:var(--mut)}
+.tk.food .fic{flex:none;align-self:center;width:46px;height:46px;margin:10px 0 10px 12px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:24px}
+.tk.food .body{padding:11px 12px}
+.tk.shop{padding-left:30px}
+.tk.shop::before{content:"";position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tk.shop .stub{border-left:0}.tk.shop .stub .amt{background:var(--acc);color:var(--acc-ink);padding:3px 11px;border-radius:99px;font-size:15px}
+.tk.shop .stamp{border-color:var(--c3);color:var(--c3)}
+.tk.place{align-items:center}.tk.place .body{padding:14px 12px}
+.tk.place .ring{width:28px;height:28px;margin-left:14px;padding:0;background:transparent;color:inherit;cursor:pointer}.tk.place .ring svg{width:15px;height:15px}
+.tk.place .ring.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tk.place .stamp,.tk.leg .stamp{right:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -262,14 +308,13 @@ main{flex:1;min-height:0;overflow:hidden}
       <div class="logo" id="logoSm"></div>
       <div class="tt"><h1 id="hTitle">Trip Planner</h1><div class="sub" id="hSub"></div></div>
       <button class="iconbtn" id="refreshBtn" aria-label="Refresh" title="Refresh"></button>
-      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
       <button class="iconbtn" id="setBtn" aria-label="Settings" title="Settings"></button>
     </header>
     <main id="main">
       <div class="navstack" id="navstack">
 
         <div class="screen" id="scr-list"><div class="wrap">
-          <div class="ph"><div><h2>Your trips</h2><p>Each trip keeps its own tickets, expenses and places</p></div></div>
+          <div class="ph"><div><h2 id="listHi">Welcome</h2><p id="listSub">Where to next? Plan, track and split every journey.</p></div></div>
           <div class="list" id="trip_list"></div>
         </div></div>
 
@@ -281,6 +326,7 @@ main{flex:1;min-height:0;overflow:hidden}
             <div>
               <div class="card hero" id="hero"></div>
               <div class="card"><h3>Spending breakdown</h3><div id="brk"></div></div>
+              <div class="card" id="cardPlaces"><h3>Places to go</h3><div id="pl_mini"></div></div>
               <div class="card" id="cardSplit" style="display:none"><h3>Group split</h3><div id="sp_mini"></div></div>
             </div>
             <div>
@@ -298,25 +344,25 @@ main{flex:1;min-height:0;overflow:hidden}
         </section>
 
         <section class="view" id="v-tickets">
-          <div class="ph"><div><h2>Tickets</h2><p>Travel bookings and payment status</p></div></div>
+          <div class="ph"><div><h2>Tickets</h2><p>Tap to open · swipe right = paid · swipe left = delete</p></div></div>
           <div class="sumbar" id="t_sum"></div>
           <div class="list" id="t_list"></div>
         </section>
 
         <section class="view" id="v-food">
-          <div class="ph"><div><h2>Food</h2><p>Meals and dining expenses</p></div></div>
+          <div class="ph"><div><h2>Food</h2><p>Tap to open · swipe right = eat again · swipe left = delete</p></div></div>
           <div class="sumbar" id="f_sum"></div>
           <div class="list" id="f_list"></div>
         </section>
 
         <section class="view" id="v-shop">
-          <div class="ph"><div><h2>Shopping</h2><p>Purchases made on the trip</p></div></div>
+          <div class="ph"><div><h2>Shopping</h2><p>Tap to open · swipe right = packed · swipe left = delete</p></div></div>
           <div class="sumbar" id="h_sum"></div>
           <div class="list" id="h_list"></div>
         </section>
 
         <section class="view" id="v-places">
-          <div class="ph"><div><h2>Places</h2><p>Your must-visit checklist</p></div></div>
+          <div class="ph"><div><h2>Places</h2><p>Tap the circle = visited · swipe left = delete</p></div></div>
           <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-weight:600"><span id="p_prog">0 of 0 visited</span><span class="note" id="p_pct"></span></div><div class="prog"><i id="p_bar" style="width:0"></i></div></div>
           <div class="list" id="p_list"></div>
         </section>
@@ -454,12 +500,10 @@ function applyLook(){
   if(APP.accent)R.style.setProperty('--acc',APP.accent);else R.style.removeProperty('--acc');
   if(APP.theme==='light'||APP.theme==='dark')R.dataset.theme=APP.theme;else delete R.dataset.theme;
   const dark=isDark();
-  $('themeBtn').innerHTML=ic(dark?'sun':'moon');
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#151a22':'#ffffff';
 }
 const isDark=()=>APP.theme==='dark'||(APP.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);
-$('themeBtn').onclick=()=>{APP.theme=isDark()?'light':'dark';save();applyLook()};
 
 /* top bar + navigation between the trip list and a trip's own dashboard */
 $('logoSm').innerHTML=ic('plane');
@@ -558,6 +602,7 @@ function goList(){
 let tsx=0,tsy=0;
 $('scr-trip').addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
 $('scr-trip').addEventListener('touchend',e=>{
+  if(e.target.closest&&e.target.closest('.tk'))return;
   const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;
   if(Math.abs(dx)<70||Math.abs(dy)*1.6>Math.abs(dx))return;
   const vt=visibleTabs(),idx=vt.findIndex(x=>x[0]===curTab);
@@ -669,6 +714,8 @@ document.addEventListener('keydown',e=>{
 function tripTotal(t){return sum(t.tickets,'cost')+sum(t.food,'amt')+sum(t.shop,'amt')}
 const tripTools=(i,n)=>`<div class="tools"><button class="tb" ${i===0?'disabled':''} onclick="event.stopPropagation();moveTrip(${i},-1)" aria-label="Move up">${ic('up')}</button><button class="tb" ${i===n-1?'disabled':''} onclick="event.stopPropagation();moveTrip(${i},1)" aria-label="Move down">${ic('down')}</button><button class="tb" onclick="event.stopPropagation();openTripForm(${i})" aria-label="Edit trip">${ic('edit')}</button><button class="tb d" onclick="event.stopPropagation();delTrip(${i})" aria-label="Delete trip">${ic('trash')}</button></div>`;
 function renderTripList(){
+  $('listHi').textContent=APP.user?'Hello, '+APP.user:'Welcome';
+  $('listSub').textContent=APP.trips.length?'Where to next? Pick a journey or start a new one.':'Where to next? Start your first journey below.';
   $('trip_list').innerHTML=APP.trips.length?APP.trips.map((t,i)=>{
     const done=t.places.filter(p=>p.done).length;
     const bits=[t.d1?fd(t.d1)+(t.d2?' \u2013 '+fd(t.d2):''):'No dates set'];
@@ -784,6 +831,60 @@ $('s_d1').oninput=e=>{trip().d1=e.target.value;save();syncTop();render()};
 $('s_budget').oninput=e=>{trip().budget=num(e.target.value);save();render()};
 $('s_d2').oninput=e=>{trip().d2=e.target.value;save();syncTop();render()};
 
+/* gestures + fun */
+let heroSpent=false,lastBal=null,lastPlace=-1,popIdx=-1;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(el,to){const from=lastBal==null?0:lastBal;lastBal=to;const f=v=>(v<0?'\u2212':'')+inr(Math.abs(Math.round(v)));if(from===to||reduced()){el.textContent=f(to);return}const t0=performance.now();(function s(n){const p=Math.min(1,(n-t0)/600);el.textContent=f(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)}
+function burst(el,ch){if(reduced())return;const r=el.getBoundingClientRect(),cx=r.left+Math.min(24,r.width/2),cy=r.top+r.height/2,c=['#f59f00','#2f9e44','#3b5bdb','#e03131','#ae3ec9'],n=ch?10:12;for(let k=0;k<n;k++){const d=document.createElement('i'),a=k/n*6.283,m=34+Math.random()*34,v=`--x:${Math.cos(a)*m}px;--y:${Math.sin(a)*m-(ch?10:0)}px`;d.className='cf';if(ch){d.textContent=ch[k%ch.length];d.style.cssText=`left:${cx}px;top:${cy}px;width:auto;height:auto;background:none;font-size:17px;line-height:1;${v}`}else d.style.cssText=`left:${cx}px;top:${cy}px;background:${c[k%5]};${v}`;document.body.appendChild(d);setTimeout(()=>d.remove(),700)}}
+function togglePlace(i,el){const p=trip().places[i];p.done=!p.done;vib(p.done?[15,30,15]:10);if(p.done&&el)burst(el,PLACEB);lastPlace=p.done?i:-1;const all=trip().places.every(x=>x.done);commit();lastPlace=-1;if(p.done&&all)flash('All places visited. Great trip!')}
+let popKey='';
+const FOODB=['\u{1F355}','\u{1F354}','\u{1F35C}','\u2615','\u{1F36A}'],SHOPB=['\u{1F6CD}\uFE0F','\u{1F4B3}','\u{1F381}','\u2728'],PLACEB=['\u{1F4CD}','\u{1F389}','\u2728','\u2B50'];
+const MEAL={Breakfast:'\u{1F373}',Lunch:'\u{1F35B}',Dinner:'\u{1F37D}\uFE0F',Other:'\u2615'};
+function togglePaid(i){const x=trip().tickets[i];x.paid=!x.paid;popKey=x.paid?'tickets:'+i:'';vib(x.paid?[20,40,20]:10);commit();popKey=''}
+function togglePacked(i,el){const x=trip().shop[i];x.packed=!x.packed;popKey=x.packed?'shop:'+i:'';if(x.packed&&el)burst(el,SHOPB);vib(x.packed?[20,40,20]:10);commit();popKey=''}
+function foodAgain(i,el){const t=trip(),c=JSON.parse(JSON.stringify(t.food[i]));c.d=today;t.food.splice(i+1,0,c);if(el)burst(el,FOODB);vib([15,30,15]);commit();flash('Added again',()=>{t.food.splice(i+1,1);commit()})}
+function delSwipe(k,i,w){vib(30);w.style.height=w.offsetHeight+'px';void w.offsetHeight;w.classList.add('gone');setTimeout(()=>del(k,i),270)}
+const SW={
+ tickets:{o:i=>openForm('tickets',i),r:togglePaid,l:x=>x.paid?'Unpay':'Paid',ic:'check',c:''},
+ food:{o:i=>openForm('food',i),r:foodAgain,l:()=>'Again',ic:'plus',c:'again'},
+ shop:{o:i=>openForm('shop',i),r:togglePacked,l:x=>x.packed?'Unpack':'Packed',ic:'bag',c:'pack'},
+ places:{o:i=>openForm('places',i),r:togglePlace,l:x=>x.done?'Undo':'Visited',ic:'pin',c:''},
+ legs:{o:i=>editLeg(i)}};
+const swipeCard=(k,i,x,card)=>{const c=SW[k];return`<div class="tkw">${c.r?`<div class="tkpaid ${c.c}">${ic(c.ic)}<span>${c.l(x)}</span></div>`:''}<button class="tkdel" onclick="delSwipe('${k}',${i},this.parentNode)" aria-label="Delete">${ic('trash')}<span>Delete</span></button>${card}</div>`};
+const tkTicket=(x,i)=>swipeCard('tickets',i,x,`<div class="tk ticket" data-k="tickets" data-i="${i}"><div class="body"><div class="tkm"><span class="mode">${esc(x.mode)}</span>${x.no?`<span>#${esc(x.no)}</span>`:''}</div><div class="tkr"><b>${esc(x.from||'?')}</b><i>\u2192</i><b>${esc(x.to||'?')}</b></div><div class="det">${fd(x.df)}${x.dt?' \u21C4 '+fd(x.dt):''}</div>${x.retCost?`<div class="det">Going ${inr(x.goCost)} + Return ${inr(x.retCost)}</div>`:''}${(x.paidBy||x.payers)?`<div class="det">${paidByLine(x)}</div>`:''}</div>${x.paid?`<span class="stamp ${popKey==='tickets:'+i?'pop':''}">PAID</span>`:''}<div class="stub"><div class="amt">${inr(x.cost)}</div><button class="badge ${x.paid?'ok':'warn'}" onclick="event.stopPropagation();togglePaid(${i})" aria-label="Toggle paid status">${x.paid?'Paid':'To pay'}</button></div></div>`);
+const tkFood=(f,i)=>swipeCard('food',i,f,`<div class="tk food" data-k="food" data-i="${i}"><div class="fic">${MEAL[f.type]||'\u{1F374}'}</div><div class="body"><div class="ttl">${esc(f.type)}</div><div class="det">${fd(f.d)}${f.note?' \u00B7 '+esc(f.note):''}${(f.paidBy||f.payers)?' \u00B7 '+paidByLine(f):''}</div></div><div class="stub"><div class="amt">${inr(f.amt)}</div></div></div>`);
+const tkShop=(s,i)=>swipeCard('shop',i,s,`<div class="tk shop" data-k="shop" data-i="${i}"><div class="body"><div class="ttl">${esc(s.item||'Item')}</div><div class="det">${fd(s.d)}${(s.paidBy||s.payers)?' \u00B7 '+paidByLine(s):''}</div></div>${s.packed?`<span class="stamp ${popKey==='shop:'+i?'pop':''}">PACKED</span>`:''}<div class="stub"><div class="amt">${inr(s.amt)}</div></div></div>`);
+const tkPlace=(p,i)=>swipeCard('places',i,p,`<div class="tk place" data-k="places" data-i="${i}"><button class="ring ${p.done?'on':''}" onclick="event.stopPropagation();togglePlace(${i},this)" aria-label="Mark ${esc(p.name)} visited">${p.done?ic('check'):''}</button><div class="body"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div>${p.done?`<span class="stamp ${lastPlace===i?'pop':''}">VISITED</span>`:''}</div>`);
+const tkLeg=(l,i)=>swipeCard('legs',i,l,`<div class="tk leg" data-k="legs" data-i="${i}"><div class="body"><div class="tkr"><b>${esc(l.from||'?')}</b><i>\u2192</i><b>${esc(l.to||'?')}</b></div><div class="det">${esc(l.mode)} \u00B7 ${fh(l.h)}</div></div><div class="stub"><div class="amt">${l.km} km</div></div></div>`);
+function initSwipes(){
+  const W=92;
+  document.querySelectorAll('.tk[data-k]').forEach(el=>{
+    const i=+el.dataset.i,c=SW[el.dataset.k];let x0=0,y0=0,dx=0,base=0,drag=false,moved=false;
+    const set=v=>el.style.transform=v?`translateX(${v}px)`:'';
+    el.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;dx=0;moved=false;drag=false;base=el.classList.contains('open')?-W:0};
+    el.onpointermove=e=>{
+      if(e.pointerType==='mouse'&&!e.buttons)return;
+      const mx=e.clientX-x0,my=e.clientY-y0;
+      if(!drag){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)*1.4){drag=moved=true;el.classList.add('drag');el.setPointerCapture(e.pointerId)}else return}
+      dx=Math.max(-W-16,Math.min(c.r?W+16:0,base+mx));set(dx)};
+    const end=()=>{if(!drag)return;drag=false;el.classList.remove('drag');
+      if(dx<-W/2){el.classList.add('open');set(-W);vib(8)}
+      else if(c.r&&dx>W*.6){el.classList.remove('open');set(0);c.r(i,el)}
+      else{el.classList.remove('open');set(0)}};
+    el.onpointerup=end;el.onpointercancel=end;
+    el.onclick=e=>{if(moved){moved=false;return}if(el.classList.contains('open')){el.classList.remove('open');set(0);return}c.o(i)};
+  });
+}
+document.addEventListener('pointerdown',e=>document.querySelectorAll('.tk.open').forEach(t=>{if(!t.parentNode.contains(e.target)){t.classList.remove('open');t.style.transform=''}}));
+
+/* first-name welcome */
+function askName(){
+  openOv(`<div class="sh"><h2>Welcome</h2></div><p class="note" style="margin:0 0 12px">What should we call you? Your first name is saved on this device.</p><form id="frmName" class="grid" onsubmit="saveName(event)"><label class="fld full">First name<input id="nm_in" placeholder="e.g. Deep" autocomplete="given-name" required></label></form><div class="acts"><button class="btn" form="frmName" type="submit">Continue</button></div>`);
+  setTimeout(()=>{const n=$('nm_in');if(n)n.focus()},150);
+}
+function saveName(e){e.preventDefault();const v=$('nm_in').value.trim().split(/\s+/)[0];if(!v)return;APP.user=v;save();closeOv();syncTop();renderTripList();flash('Welcome, '+v)}
+
 /* shared render helpers */
 const tools=(k,i,n)=>`<div class="tools"><button class="tb" ${i===0?'disabled':''} onclick="move('${k}',${i},-1)" aria-label="Move up">${ic('up')}</button><button class="tb" ${i===n-1?'disabled':''} onclick="move('${k}',${i},1)" aria-label="Move down">${ic('down')}</button><button class="tb" onclick="${k==='legs'?`editLeg(${i})`:`openForm('${k}',${i})`}" aria-label="Edit">${ic('edit')}</button><button class="tb d" onclick="del('${k}',${i})" aria-label="Delete">${ic('trash')}</button></div>`;
 function empty(icn,t,s,btnId){return`<div class="empty"><div class="eic">${ic(icn)}</div><b>${t}</b>${s}${btnId?`<div><button class="btn" id="${btnId}">${ic('plus')}New trip</button></div>`:''}</div>`}
@@ -810,8 +911,13 @@ function renderTripDashboard(){
   const bud=+t.budget||0,left=bud-G;
   let days=0;
   if(t.d2){const s=t.d1&&t.d1>today?t.d1:today;days=Math.round((new Date(t.d2)-new Date(s))/864e5)+1}
-  $('hero').innerHTML=`<div class="top-row"><span class="lbl">Total spent</span><button class="hbtn" id="heroEdit">${bud?'Edit trip':'Set budget'}</button></div><div class="amt">${inr(G)}</div><div class="meta">${dayLine()}</div>`
-    +(bud?`<div class="bud"><div class="br"><span>Budget ${inr(bud)}</span><b>${left>=0?'Balance '+inr(left):'Over by '+inr(-left)}</b></div><div class="prog"><i class="${left<0?'over':''}" style="width:${Math.min(100,G/bud*100)}%"></i></div>${left>0&&days>0?`<div>You can spend ${inr(Math.floor(left/days))} per day (${days} ${days===1?'day':'days'})</div>`:''}</div>`:'');
+  const spentMode=!bud||heroSpent;
+  const lbl=spentMode?'Total spent':(left>=0?'Balance left':'Over budget');
+  const other=bud?(spentMode?(left>=0?'Balance '+inr(left):'Over by '+inr(-left)):'Spent '+inr(G)+' of '+inr(bud))+' \u00B7 ':'';
+  $('hero').innerHTML=`<div class="top-row"><span class="lbl">${lbl}</span><button class="hbtn" id="heroEdit" aria-label="Edit trip">${ic('edit')}</button></div><div class="amt" id="heroAmt"></div><div class="meta">${other}${dayLine()}</div>`
+    +(bud?`<div class="bud"><div class="prog"><i class="${left<0?'over':''}" style="width:${Math.min(100,G/bud*100)}%"></i></div>${left>0&&days>0?`<div>You can spend ${inr(Math.floor(left/days))} per day (${days} ${days===1?'day':'days'}) \u00B7 tap the number to flip</div>`:''}</div>`:'<div class="bud">Tap the pencil to set a budget and see your balance.</div>');
+  countUp($('heroAmt'),spentMode?G:left);
+  if(bud)$('heroAmt').onclick=()=>{heroSpent=!heroSpent;lastBal=null;vib(10);render()};
   $('heroEdit').onclick=()=>openTripForm(APP.trips.findIndex(x=>x.id===APP.activeTripId));
   const parts=[['Tickets',tT,'tickets','var(--c1)'],['Food',fT,'food','var(--c2)'],['Shopping',hT,'shop','var(--c3)']];
   $('brk').innerHTML=(G?`<div class="stack">${parts.map(p=>`<i style="width:${p[1]/G*100}%;background:${p[3]}"></i>`).join('')}</div>`:'<div class="stack"></div>')+
@@ -820,21 +926,26 @@ function renderTripDashboard(){
   const tl=(k,v,go)=>`<button class="tile" data-go2="${go}"><div class="k">${k}</div><div class="v">${v}</div></button>`;
   $('tiles').innerHTML=tl('Tickets paid',inr(paid),'tickets')+tl('Tickets to pay',inr(tT-paid),'tickets')+tl('Places visited',done+' of '+t.places.length,'places')+tl('Route total',km+' km, '+fh(hr),'route');
   $('tiles').querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>show(b.dataset.go2));
+  const pp=t.places.map((p,i)=>[p,i]),todo=pp.filter(x=>!x[0].done),vis=pp.filter(x=>x[0].done);
+  const chip=(x,on)=>`<button class="pchip ${on?'on':''} ${x[1]===lastPlace?'fresh':''}" data-pv="${x[1]}"><span class="ring">${on?ic('check'):''}</span>${esc(x[0].name)}</button>`;
+  $('pl_mini').innerHTML=t.places.length?(todo.length?`<div class="lab">Still to visit · ${todo.length}</div><div class="pl">${todo.map(x=>chip(x,0)).join('')}</div>`:'<div class="note">All places visited. Great trip!</div>')+(vis.length?`<div class="lab">Visited · ${vis.length}</div><div class="pl">${vis.map(x=>chip(x,1)).join('')}</div>`:''):`<button class="pchip" data-go2="places"><span class="ring">${ic('plus')}</span>Add places to visit</button>`;
+  $('pl_mini').querySelectorAll('[data-pv]').forEach(el=>el.onclick=()=>togglePlace(+el.dataset.pv,el));
+  $('pl_mini').querySelectorAll('[data-go2]').forEach(el=>el.onclick=()=>show('places'));
 
   $('t_sum').innerHTML=pill('Total',inr(tT))+pill('Paid',inr(paid))+pill('To pay',inr(tT-paid));
-  $('t_list').innerHTML=t.tickets.length?t.tickets.map((x,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(x.from||'?')} \u2192 ${esc(x.to||'?')}</div><div class="det"><span class="mode">${esc(x.mode)}</span>${fd(x.df)}${x.dt?' to '+fd(x.dt):''}</div>${x.no?`<div class="det">Ticket ${esc(x.no)}</div>`:''}${x.retCost?`<div class="det">Going ${inr(x.goCost)} + Return ${inr(x.retCost)}</div>`:''}${(x.paidBy||x.payers)?`<div class="det">${paidByLine(x)}</div>`:''}</div><div class="rt"><div class="amt">${inr(x.cost)}</div><button class="badge ${x.paid?'ok':'warn'}" onclick="trip().tickets[${i}].paid=!trip().tickets[${i}].paid;commit()" aria-label="Toggle paid status">${x.paid?'Paid':'To pay'}</button></div></div>${tools('tickets',i,t.tickets.length)}</div>`).join(''):empty('ticket','No tickets yet','Use Add ticket to record your first booking.');
+  $('t_list').innerHTML=t.tickets.length?t.tickets.map(tkTicket).join(''):empty('ticket','No tickets yet','Use Add ticket to record your first booking.');
 
   $('f_sum').innerHTML=MEALS.map(k=>pill(k,inr(t.food.filter(f=>f.type===k).reduce((a,f)=>a+(+f.amt||0),0)))).join('')+pill('All food',inr(fT));
-  $('f_list').innerHTML=t.food.length?t.food.map((f,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(f.type)}</div><div class="det">${fd(f.d)}${f.note?' \u00B7 '+esc(f.note):''}${(f.paidBy||f.payers)?' \u00B7 '+paidByLine(f):''}</div></div><div class="amt">${inr(f.amt)}</div></div>${tools('food',i,t.food.length)}</div>`).join(''):empty('food','No food expenses yet','Use Add expense to log a meal.');
+  $('f_list').innerHTML=t.food.length?t.food.map(tkFood).join(''):empty('food','No food expenses yet','Use Add expense to log a meal.');
 
   $('h_sum').innerHTML=pill('Items',t.shop.length)+pill('Total spent',inr(hT));
-  $('h_list').innerHTML=t.shop.length?t.shop.map((s,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(s.item||'Item')}</div><div class="det">${fd(s.d)}${(s.paidBy||s.payers)?' \u00B7 '+paidByLine(s):''}</div></div><div class="amt">${inr(s.amt)}</div></div>${tools('shop',i,t.shop.length)}</div>`).join(''):empty('bag','No purchases yet','Use Add purchase to record shopping.');
+  $('h_list').innerHTML=t.shop.length?t.shop.map(tkShop).join(''):empty('bag','No purchases yet','Use Add purchase to record shopping.');
 
   const pc=t.places.length?Math.round(done/t.places.length*100):0;
   $('p_prog').textContent=t.places.length?`${done} of ${t.places.length} visited`:'No places added yet';$('p_pct').textContent=t.places.length?pc+'%':'';$('p_bar').style.width=pc+'%';
-  $('p_list').innerHTML=t.places.length?t.places.map((p,i)=>`<div class="row"><div class="place"><input type="checkbox" aria-label="Mark ${esc(p.name)} visited" ${p.done?'checked':''} onchange="trip().places[${i}].done=this.checked;commit()"><div class="ttl ${p.done?'done':''}">${esc(p.name)}</div></div>${tools('places',i,t.places.length)}</div>`).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
+  $('p_list').innerHTML=t.places.length?t.places.map(tkPlace).join(''):empty('pin','No places yet','Use Add place to build your checklist.');
 
-  $('r_list').innerHTML=t.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)}</p></div></div><div class="list">${t.legs.map((l,i)=>`<div class="row"><div class="main"><div class="info"><div class="ttl">${esc(l.from||'?')} \u2192 ${esc(l.to||'?')}</div><div class="det"><span class="mode">${esc(l.mode)}</span>${fh(l.h)}</div></div><div class="amt">${l.km} km</div></div>${tools('legs',i,t.legs.length)}</div>`).join('')}</div>`:'';
+  $('r_list').innerHTML=t.legs.length?`<div class="ph" style="margin-bottom:10px"><div><h2 style="font-size:17px">Route list</h2><p>Total ${km} km, ${fh(hr)} · tap to edit · swipe left = delete</p></div></div><div class="list">${t.legs.map(tkLeg).join('')}</div>`:'';
 
   if(t.group){
     $('cardSplit').style.display='block';
@@ -846,6 +957,7 @@ function renderTripDashboard(){
     $('cardSplit').style.display='none';
   }
   if(t.group)renderSplit(t);
+  initSwipes();
 }
 
 /* group expense splitting */
@@ -897,6 +1009,7 @@ function render(){if(screen==='list')renderTripList();else renderTripDashboard()
 /* init */
 if(screen==='trip'){$('navstack').classList.add('at-trip');syncInputs()}
 applyLook();syncTop();buildNav();render();initDfields();
+if(!APP.user)askName();
 </script>
 </body>
 </html>
